@@ -229,3 +229,20 @@ channel = client.twitch.channel(login: "caedrel")
 streams = client.twitch.streams(game: "league-of-legends", limit: 20)
 track = client.sound_cloud.soundcloud_track(url: "https://soundcloud.com/artist/track-name")
 ```
+
+## Recipe Search in v1.53.0
+
+Search AllRecipes through the generated client; the full endpoint contract is in [`operations.md`](operations.md).
+
+```ruby
+recipes = client.request("allrecipes-search", {"q" => "vegetarian pasta"})
+```
+
+## Racing, Golf, and Tennis in v1.53.0
+
+The current contract includes NASCAR race schedules, PGA Tour player records, MotoGP riders, and WTA player and tournament data. See [`operations.md`](operations.md) for every operation.
+
+```ruby
+tracks = client.request("nascar-tracks")
+players = client.request("wta-player-search", {"q" => "Iga Swiatek"})
+```
