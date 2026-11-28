@@ -21,6 +21,7 @@ module Crawlora
     def nearby: (?lat: Float, ?lng: Float, ?radius: Integer, ?state: String, ?query: String, ?limit: Integer, ?offset: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def options: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def store: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def store_reviews: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class SevenNowGroup
@@ -145,6 +146,15 @@ module Crawlora
     def sitemap_urls: (?type: "all" | "products" | "collections" | "pages" | "blogs" | "agentic_discovery" | "other", ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def sitemaps: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def store: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
+  class AllRecipesGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def allrecipes_categories: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def allrecipes_cuisines: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def allrecipes_recipe: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def allrecipes_search: (?q: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def allrecipes_taxonomy: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class AltGroup
@@ -353,13 +363,15 @@ module Crawlora
 
   class AutoScout24Group
     def initialize: (Client, Hash[String, String]) -> void
-    def autoscout24_dealer: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl", ?slug: String, ?url: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def autoscout24_filters: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def autoscout24_listing: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl", ?id: String, ?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def autoscout24_makes: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def autoscout24_models: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl", ?make: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def autoscout24_search: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl", ?make: Integer, ?model: Integer, ?model_line: Integer, ?version: String, ?category: String, ?keyword: String, ?country: "A" | "B" | "D" | "E" | "F" | "I" | "L" | "NL", ?zip: String, ?radius: Integer, ?lat: Float, ?lon: Float, ?price_from: Integer, ?price_to: Integer, ?year_from: Integer, ?year_to: Integer, ?mileage_from: Integer, ?mileage_to: Integer, ?power_from: Integer, ?power_to: Integer, ?engine_size_from: Integer, ?engine_size_to: Integer, ?electric_range_from: Integer, ?electric_range_to: Integer, ?doors_from: Integer, ?doors_to: Integer, ?seats_from: Integer, ?seats_to: Integer, ?fuel: "2" | "3" | "B" | "C" | "D" | "E" | "H" | "L" | "M" | "O", ?gear: "A" | "M" | "S", ?drivetrain: "4" | "F" | "R", ?cylinders: "3" | "4" | "6" | "8" | "10plus", ?body: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "12" | "13", ?body_color: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "10" | "11" | "12" | "13" | "14" | "15" | "16", ?paint: "M" | "O", ?interior_color: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11", ?upholstery: "AL" | "CL" | "FL" | "OT" | "PL" | "VL", ?offer: "N" | "U" | "J" | "O" | "D" | "S", ?equipment: String, ?seals: String, ?price_evaluation: "1" | "2" | "3" | "4" | "5" | "99", ?emission_class: "1" | "2" | "3" | "4" | "5" | "6" | "11" | "7" | "8" | "9" | "10", ?emission_sticker: "2" | "3" | "4", ?seller_type: "D" | "P", ?dealer_id: Integer, ?damage: "exclude" | "include" | "only", ?previous_owners: "1" | "2" | "3" | "4", ?online_since: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "14", ?battery_ownership: "1" | "2" | "3", ?vat_deductible: bool, ?super_deal: bool, ?new_driver: bool, ?finance_rate_from: Integer, ?finance_rate_to: Integer, ?leasing: bool, ?leasing_rate_from: Integer, ?leasing_rate_to: Integer, ?leasing_duration_from: Integer, ?leasing_duration_to: Integer, ?leasing_mileage_from: Integer, ?leasing_target_group: "P" | "B", ?leasing_available_now: bool, ?leasing_trade_in_bonus: bool, ?leasing_environment_bonus: bool, ?sort: "standard" | "price" | "financerate" | "leasing_rate" | "year" | "model_year" | "mileage" | "power" | "age" | "distance", ?order: "asc" | "desc", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def autoscout24_suggest: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl", ?q: String, ?category: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def autoscout24_dealer: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua", ?slug: String, ?url: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def autoscout24_facets: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua", ?vehicle_type: "car" | "motorbike" | "caravan" | "transporter" | "trailer", ?make: Integer, ?model: Integer, ?category: String, ?country: "A" | "B" | "D" | "E" | "F" | "I" | "L" | "NL", ?price_from: Integer, ?price_to: Integer, ?year_from: Integer, ?fuel: String, ?body: String, ?offer: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def autoscout24_filters: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua", ?vehicle_type: "car" | "motorbike" | "caravan" | "transporter" | "trailer", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def autoscout24_listing: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua", ?id: String, ?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def autoscout24_makes: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua", ?vehicle_type: "car" | "motorbike" | "caravan" | "transporter" | "trailer", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def autoscout24_models: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua", ?vehicle_type: "car" | "motorbike" | "caravan" | "transporter" | "trailer", ?make: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def autoscout24_search: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua", ?vehicle_type: "car" | "motorbike" | "caravan" | "transporter" | "trailer", ?make: Integer, ?model: Integer, ?model_line: Integer, ?version: String, ?category: String, ?keyword: String, ?country: "A" | "B" | "D" | "E" | "F" | "I" | "L" | "NL", ?zip: String, ?radius: Integer, ?lat: Float, ?lon: Float, ?price_from: Integer, ?price_to: Integer, ?year_from: Integer, ?year_to: Integer, ?mileage_from: Integer, ?mileage_to: Integer, ?power_from: Integer, ?power_to: Integer, ?engine_size_from: Integer, ?engine_size_to: Integer, ?electric_range_from: Integer, ?electric_range_to: Integer, ?doors_from: Integer, ?doors_to: Integer, ?seats_from: Integer, ?seats_to: Integer, ?fuel: "2" | "3" | "B" | "C" | "D" | "E" | "H" | "L" | "M" | "O" | "T", ?gear: "A" | "M" | "S", ?drivetrain: "4" | "F" | "R", ?cylinders: "3" | "4" | "6" | "8" | "10plus", ?body: String, ?body_color: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "10" | "11" | "12" | "13" | "14" | "15" | "16", ?paint: "M" | "O", ?interior_color: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11", ?upholstery: "AL" | "CL" | "FL" | "OT" | "PL" | "VL", ?offer: "N" | "U" | "J" | "O" | "D" | "S", ?equipment: String, ?seals: String, ?price_evaluation: "1" | "2" | "3" | "4" | "5" | "99", ?emission_class: "1" | "2" | "3" | "4" | "5" | "6" | "11" | "7" | "8" | "9" | "10", ?emission_sticker: "2" | "3" | "4", ?seller_type: "D" | "P", ?dealer_id: Integer, ?damage: "exclude" | "include" | "only", ?previous_owners: "1" | "2" | "3" | "4", ?online_since: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "14", ?battery_ownership: "1" | "2" | "3", ?vat_deductible: bool, ?super_deal: bool, ?new_driver: bool, ?finance_rate_from: Integer, ?finance_rate_to: Integer, ?leasing: bool, ?leasing_rate_from: Integer, ?leasing_rate_to: Integer, ?leasing_duration_from: Integer, ?leasing_duration_to: Integer, ?leasing_mileage_from: Integer, ?leasing_target_group: "P" | "B", ?leasing_available_now: bool, ?leasing_trade_in_bonus: bool, ?leasing_environment_bonus: bool, ?beds_from: Integer, ?beds_to: Integer, ?beds: String, ?axles: Integer, ?gross_weight_from: Integer, ?gross_weight_to: Integer, ?wheelbase_from: Integer, ?wheelbase_to: Integer, ?length_from: Integer, ?length_to: Integer, ?sort: "standard" | "price" | "financerate" | "leasing_rate" | "year" | "model_year" | "mileage" | "power" | "age" | "distance", ?order: "asc" | "desc", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def autoscout24_similar: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua", ?id: String, ?url: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def autoscout24_suggest: (?site: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua", ?q: String, ?category: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class AutotraderGroup
@@ -504,6 +516,8 @@ module Crawlora
     def me_period_statement_download: (?period_key: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def me_portal: (?request: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def me_rejections: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def me_spend_controls: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def me_spend_controls_update: (?request: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def me_subscription_change: (?request: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def me_subscription_change_cancel: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def me_subscription_preview: (?request: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -635,6 +649,8 @@ module Crawlora
   class BooksyGroup
     def initialize: (Client, Hash[String, String]) -> void
     def business: (?id: Integer, ?country: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def business_review_photos: (?id: Integer, ?country: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za", ?page: Integer, ?page_size: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def business_reviews: (?id: Integer, ?country: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za", ?page: Integer, ?page_size: Integer, ?sort: "newest" | "oldest" | "highest_rated" | "lowest_rated", ?rating: String, ?staffer_ids: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def businesses: (?country: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za", ?page: Integer, ?page_size: Integer, ?category: Integer, ?treatment: Integer, ?query: String, ?location_id: Integer, ?location_name: String, ?sort_order: "distance" | "score" | "top_rated" | "by_ids", ?gender: "M" | "F" | "R", ?open_now: bool, ?has_special_offers: bool, ?business_ids: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def categories: (?country: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def treatment_hints: (?query: String, ?country: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -1103,6 +1119,37 @@ module Crawlora
     def courtlistener_search: (?q: String, ?cursor: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
+  class CourtyardGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def asset: (?proof_of_integrity: String, ?view: "product" | "native", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def asset_estimate: (?proof_of_integrity: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def asset_transactions: (?proof_of_integrity: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ownership: (?owner: String, ?wallet_type: "internal" | "external" | "both", ?offset: Integer, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def collection_attributes: (?collection: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def events: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def event: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def leaderboard: (?year: Integer, ?month: Integer, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def market: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def activity: (?offset: Integer, ?limit: Integer, ?tx_type: "sale" | "mint" | "transfer", ?user: String, ?exclude_user: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def market_facet_values: (?body: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def recently_listed: (?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def market_search: (?body: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def transaction: (?tx_hash: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def packs: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pack_catalog: (?sort: "pulls24h", ?view: "card", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pack: (?slug: String, ?view: "product" | "native", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pack_pulls: (?slug: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pack_stock: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def price_guide: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def price_card: (?category: String, ?set: String, ?card: String, ?grade: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def price_categories: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def price_category: (?category: String, ?grader: String, ?sort: "price_desc" | "price_asc", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def price_search: (?q: String, ?refine: String, ?category: String, ?grader: String, ?sort: "relevance" | "sales_desc" | "price_desc" | "price_asc", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def price_set: (?category: String, ?set: String, ?grader: String, ?sort: "value" | "traded", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def price_sets: (?category: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def recent_pulls: (?limit: Integer, ?image_metadata: "lqip", ?vending_machine_ids: Array[String], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
   class CraigslistGroup
     def initialize: (Client, Hash[String, String]) -> void
     def areas: (?group: "US" | "Canada" | "Europe" | "Asia/Pacific/Middle East" | "Oceania" | "Latin America" | "Africa", ?region: String, ?q: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -1186,6 +1233,40 @@ module Crawlora
     def venue: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def venue_matches: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def videos: (?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
+  class CrunchyrollGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def browse: (?sort_by: "popularity" | "newly_added" | "alphabetical", ?type: "series" | "movie_listing" | "episode", ?categories: String, ?seasonal_tag: String, ?is_subbed: "true" | "false", ?is_dubbed: "true" | "false", ?filtered_audio_locale: String, ?filtered_text_locale: String, ?q: String, ?n: Integer, ?start: Integer, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def browse_index: (?type: "series" | "movie_listing" | "episode", ?categories: String, ?is_subbed: "true" | "false", ?is_dubbed: "true" | "false", ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def categories: (?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def collection: (?collection_id: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def episode: (?id: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def episodes: (?season_id: String, ?filtered_audio_locale: String, ?filtered_text_locale: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def home_feed: (?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def languages: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def music_artist_concerts: (?id: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def music_artist_videos: (?id: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def music_artists: (?ids: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def music_concerts: (?ids: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def music_featured: (?series_id: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def music_feed: (?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def music_videos: (?ids: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def news: (?top_n: Integer, ?latest_n: Integer, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def objects: (?ids: String, ?preferred_audio_language: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def previous_episode: (?id: String, ?preferred_audio_language: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def rating: (?id: String, ?type: "series" | "movie_listing" | "episode", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def release_calendar: (?from_date: String, ?to_date: String, ?sort_by: "newly_added" | "popularity" | "alphabetical", ?filtered_audio_locale: String, ?start: Integer, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def search: (?q: String, ?type: String, ?n: Integer, ?start: Integer, ?preferred_audio_language: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def seasonal_tags: (?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def seasons: (?series_id: String, ?force_locale: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def series: (?id: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def series_mapping: (?series_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def similar: (?id: String, ?n: Integer, ?start: Integer, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def sitemap_urls: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def sitemaps: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def sub_categories: (?category: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def up_next: (?id: String, ?preferred_audio_language: String, ?locale: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW", ?country: "US" | "GB", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class CtvNewsGroup
@@ -1540,6 +1621,11 @@ module Crawlora
 
   class DiscordGroup
     def initialize: (Client, Hash[String, String]) -> void
+    def app: (?app_id: String, ?with_localizations: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def app_categories: (?locale: "id" | "da" | "de" | "en-GB" | "en-US" | "es-ES" | "es-419" | "fr" | "hr" | "it" | "lt" | "hu" | "nl" | "no" | "pl" | "pt-BR" | "ro" | "fi" | "sv-SE" | "vi" | "tr" | "cs" | "el" | "bg" | "ru" | "uk" | "hi" | "th" | "zh-CN" | "ja" | "zh-TW" | "ko", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def app_rpc: (?app_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def app_similar: (?app_id: String, ?page: Integer, ?locale: "id" | "da" | "de" | "en-GB" | "en-US" | "es-ES" | "es-419" | "fr" | "hr" | "it" | "lt" | "hu" | "nl" | "no" | "pl" | "pt-BR" | "ro" | "fi" | "sv-SE" | "vi" | "tr" | "cs" | "el" | "bg" | "ru" | "uk" | "hi" | "th" | "zh-CN" | "ja" | "zh-TW" | "ko", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def apps: (?query: String, ?category_id: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10", ?page: Integer, ?page_size: Integer, ?min_user_install_command_count: Integer, ?exclude_apps_with_custom_install_url: bool, ?exclude_non_embedded_apps: bool, ?exclude_embedded_apps_without_primary_entry_point_app_command: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def invite: (?code: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def server: (?guild_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def servers: (?category: "all" | "gaming" | "music" | "education" | "science_tech" | "entertainment", ?query: String, ?offset: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -2037,11 +2123,12 @@ module Crawlora
 
   class FDroidGroup
     def initialize: (Client, Hash[String, String]) -> void
-    def fdroid_anti_features: (?lang: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def fdroid_app: (?package: String, ?lang: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def fdroid_apps: (?category: String, ?license: String, ?anti_feature: Array["Ads" | "DisabledAlgorithm" | "KnownVuln" | "NoSourceSince" | "NonFreeAdd" | "NonFreeAssets" | "NonFreeDep" | "NonFreeNet" | "TetheredNet" | "Tracking"], ?exclude_anti_feature: Array["any" | "Ads" | "DisabledAlgorithm" | "KnownVuln" | "NoSourceSince" | "NonFreeAdd" | "NonFreeAssets" | "NonFreeDep" | "NonFreeNet" | "TetheredNet" | "Tracking"], ?added_since: String, ?updated_since: String, ?sort: "last_updated" | "added" | "name", ?order: "asc" | "desc", ?page: Integer, ?page_size: Integer, ?lang: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def fdroid_categories: (?lang: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def fdroid_licenses: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def fdroid_anti_features: (?lang: String, ?repo: "main" | "archive", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def fdroid_app: (?package: String, ?lang: String, ?repo: "main" | "archive", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def fdroid_apps: (?category: String, ?license: String, ?anti_feature: Array["Ads" | "DisabledAlgorithm" | "KnownVuln" | "NoSourceSince" | "NonFreeAdd" | "NonFreeAssets" | "NonFreeDep" | "NonFreeNet" | "TetheredNet" | "Tracking"], ?exclude_anti_feature: Array["any" | "Ads" | "DisabledAlgorithm" | "KnownVuln" | "NoSourceSince" | "NonFreeAdd" | "NonFreeAssets" | "NonFreeDep" | "NonFreeNet" | "TetheredNet" | "Tracking"], ?added_since: String, ?updated_since: String, ?sort: "last_updated" | "added" | "name", ?order: "asc" | "desc", ?page: Integer, ?page_size: Integer, ?lang: String, ?repo: "main" | "archive", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def fdroid_build_status: (?kind: "build" | "running" | "update" | "deploy" | "publish" | "gpgsign" | "signindex", ?package: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def fdroid_categories: (?lang: String, ?repo: "main" | "archive", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def fdroid_licenses: (?repo: "main" | "archive", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def fdroid_search: (?q: String, ?page: Integer, ?lang: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
@@ -2051,7 +2138,9 @@ module Crawlora
     def feed: (?city_code: String, ?pill_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def filters: (?city_code: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def plan: (?plan_id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def plans: (?city_code: String, ?query: String, ?locale: String, ?latitude: Float, ?longitude: Float, ?page: Integer, ?page_size: Integer, ?whatplanfilter_id: String, ?date_start: Integer, ?date_end: Integer, ?sort_type: "popularity" | "price" | "rating" | "closest_session" | "distance" | "random" | "id", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def plan_places: (?plan_id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def plan_similar: (?plan_id: Integer, ?city_code: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def plans: (?city_code: String, ?query: String, ?locale: String, ?latitude: Float, ?longitude: Float, ?page: Integer, ?page_size: Integer, ?whatplanfilter_id: String, ?date_start: Integer, ?date_end: Integer, ?sort_type: "popularity" | "price" | "rating" | "closest_session" | "distance" | "random" | "id", ?ne_lat: Float, ?ne_lng: Float, ?sw_lat: Float, ?sw_lng: Float, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def top_cities: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
@@ -2223,7 +2312,10 @@ module Crawlora
     def initialize: (Client, Hash[String, String]) -> void
     def ecosystem_metric: (?interval: "day" | "hour" | "minute", ?metric: "in-client-peak-ccu" | "in-match-peak-ccu", ?from: String, ?to: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def ecosystem_metrics: (?interval: "day" | "hour" | "minute", ?metrics: Array["inMatchPeakCCU" | "inClientPeakCCU"], ?from: String, ?to: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def emergency_notices: (?lang: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def enums: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def game_content: (?key: String, ?lang: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def game_content_keys: (?lang: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def genre_rankings: (?slug: String, ?at: String, ?after: String, ?before: String, ?size: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def genres: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def island: (?code: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -2231,6 +2323,10 @@ module Crawlora
     def island_metrics: (?code: String, ?interval: "day" | "hour" | "minute", ?metrics: Array["averageMinutesPerPlayer" | "peakCCU" | "favorites" | "minutesPlayed" | "recommendations" | "plays" | "uniquePlayers" | "retention"], ?from: String, ?to: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def island_rankings: (?code: String, ?from: String, ?to: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def islands: (?after: String, ?before: String, ?size: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def news: (?lang: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant", ?section: "battleroyalenewsv2" | "battleroyalenews" | "creativenewsv2" | "creativenews" | "savetheworldnews", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def playlist_info: (?lang: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def shop_sections: (?lang: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def tournament_info: (?lang: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class FortuneGroup
@@ -2322,9 +2418,11 @@ module Crawlora
   class FreshaGroup
     def initialize: (Client, Hash[String, String]) -> void
     def landing_venues: (?city: String, ?business_type: String, ?treatment_type: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def search_venues: (?query: String, ?latitude: Float, ?longitude: Float, ?sort: "DISTANCE" | "RATING" | "RECOMMENDED", ?min_price: Float, ?service_gender: "EVERYONE" | "MALE" | "FEMALE", ?awards: "BEST_IN_CLASS" | "HIGHLY_RECOMMENDED", ?treatment_category_id: String, ?treatment_tag_id: String, ?treatment_type_id: String, ?first: Integer, ?after: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def search_count: (?query: String, ?latitude: Float, ?longitude: Float, ?min_price: Float, ?max_price: Float, ?distance_max_km: Float, ?service_gender: String, ?awards: String, ?treatment_category_id: String, ?treatment_tag_id: String, ?treatment_type_id: String, ?verified_only: bool, ?has_deals: bool, ?has_group_appointments: bool, ?availability_date: String, ?availability_start_time_from: String, ?availability_start_time_to: String, ?availability_time_zone: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def search_venues: (?query: String, ?latitude: Float, ?longitude: Float, ?sort: "DISTANCE" | "RATING" | "RECOMMENDED", ?min_price: Float, ?max_price: Float, ?distance_max_km: Float, ?service_gender: String, ?awards: String, ?treatment_category_id: String, ?treatment_tag_id: String, ?treatment_type_id: String, ?verified_only: bool, ?has_deals: bool, ?has_group_appointments: bool, ?availability_date: String, ?availability_start_time_from: String, ?availability_start_time_to: String, ?availability_time_zone: String, ?first: Integer, ?after: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def taxonomy: (?query: String, ?first: Integer, ?start: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def venue: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def venue_reviews: (?slug: String, ?sort: "RELEVANCE" | "LATEST" | "BEST" | "WORST", ?ratings: String, ?reply: "WITH_REPLY" | "WITHOUT_REPLY", ?service_ids: String, ?employee_ids: String, ?search: String, ?first: Integer, ?after: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class FtGroup
@@ -2716,6 +2814,30 @@ module Crawlora
     def sections: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
+  class GrabFoodGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def grabfood_category: (?category_shortcut_id: String, ?latitude: Float, ?longitude: Float, ?country_code: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabfood_chain: (?chain_key: String, ?country: String, ?lang: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabfood_collections: (?latitude: Float, ?longitude: Float, ?country_code: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabfood_country: (?country: String, ?lang: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabfood_cuisines: (?latitude: Float, ?longitude: Float, ?country_code: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabfood_merchant: (?merchant_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabfood_search: (?keyword: String, ?latitude: Float, ?longitude: Float, ?country_code: String, ?offset: Integer, ?page_size: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
+  class GrabMartGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def grabmart_categories: (?country: String, ?lang: String, ?latitude: Float, ?longitude: Float, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabmart_category: (?country: String, ?lang: String, ?category_id: String, ?latitude: Float, ?longitude: Float, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabmart_cities: (?country: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabmart_home: (?country: String, ?lang: String, ?latitude: Float, ?longitude: Float, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabmart_locales: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabmart_merchant: (?country: String, ?lang: String, ?merchant_id: String, ?slug: String, ?latitude: Float, ?longitude: Float, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabmart_products: (?country: String, ?city: String, ?shard: Integer, ?page: Integer, ?page_size: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabmart_shop: (?country: String, ?lang: String, ?latitude: Float, ?longitude: Float, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def grabmart_shops: (?country: String, ?city: String, ?page: Integer, ?page_size: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
   class GrailedGroup
     def initialize: (Client, Hash[String, String]) -> void
     def categories: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -2834,8 +2956,32 @@ module Crawlora
   class HearthstoneGroup
     def initialize: (Client, Hash[String, String]) -> void
     def card: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def cards: (?page: Integer, ?pageSize: Integer, ?locale: String, ?class: String, ?set: String, ?sort: String, ?order: "asc" | "desc", ?gameMode: String, ?collectible: Array["0" | "1"], ?textFilter: String, ?filterLocale: String, ?deckcode: String, ?cardSetId: Array[Integer], ?spellSchoolId: Array[Integer], ?rarityId: Array[Integer], ?cardTypeId: Array[Integer], ?manaCost: Array[String], ?attack: Array[String], ?health: Array[String], ?armor: Array[String], ?rarity: String, ?type: Array[String], ?bgCardType: String, ?keyword: String, ?minionType: String, ?deckFormat: String, ?tier: Array["1" | "2" | "3" | "4" | "5" | "6" | "7"], ?mercenaryRole: String, ?mercenaryFaction: String, ?viewMode: "grid" | "table", ?cardBackCategory: String, ?spellSchool: String, ?faction: String, ?bgGameMode: String, ?zilliaxMod: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def cards: (?page: Integer, ?pageSize: Integer, ?locale: "de_DE" | "en_GB" | "en_US" | "es_ES" | "es_MX" | "fr_FR" | "it_IT" | "ja_JP" | "ko_KR" | "pl_PL" | "pt_BR" | "ru_RU" | "th_TH" | "zh_TW" | "zh_CN", ?class: String, ?set: String, ?sort: String, ?order: "asc" | "desc", ?gameMode: String, ?collectible: Array["0" | "1"], ?textFilter: String, ?filterLocale: String, ?deckcode: String, ?cardSetId: Array[Integer], ?spellSchoolId: Array[Integer], ?rarityId: Array[Integer], ?cardTypeId: Array[Integer], ?manaCost: Array[String], ?attack: Array[String], ?health: Array[String], ?armor: Array[String], ?rarity: String, ?type: Array[String], ?bgCardType: String, ?keyword: String, ?minionType: String, ?deckFormat: String, ?tier: Array["1" | "2" | "3" | "4" | "5" | "6" | "7"], ?mercenaryRole: String, ?mercenaryFaction: String, ?viewMode: "grid" | "table", ?cardBackCategory: String, ?spellSchool: String, ?faction: String, ?bgGameMode: String, ?zilliaxMod: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def deck: (?code: String, ?ids: Array[String], ?format: "wild" | "standard", ?hero: String, ?sideboardCards: String, ?locale: "de_DE" | "en_GB" | "en_US" | "es_ES" | "es_MX" | "fr_FR" | "it_IT" | "ja_JP" | "ko_KR" | "pl_PL" | "pt_BR" | "ru_RU" | "th_TH" | "zh_TW", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def filters: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def leaderboards: (?region: "US" | "EU" | "AP", ?leaderboardId: "standard" | "wild" | "classic" | "twist" | "arena" | "battlegrounds" | "battlegroundsduo" | "mercenaries" | "undergroundarena", ?seasonId: Integer, ?page: Integer, ?locale: "de_DE" | "en_GB" | "en_US" | "es_ES" | "es_MX" | "fr_FR" | "it_IT" | "ja_JP" | "ko_KR" | "pl_PL" | "pt_BR" | "ru_RU" | "th_TH" | "zh_TW", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def news: (?page: Integer, ?pageSize: Integer, ?category: "all" | "patchnotes" | "featured" | "esports", ?locale: "de_DE" | "en_GB" | "en_US" | "es_ES" | "es_MX" | "fr_FR" | "it_IT" | "ja_JP" | "ko_KR" | "pl_PL" | "pt_BR" | "ru_RU" | "th_TH" | "zh_TW", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
+  class HemmingsGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def auction: (?auction: String, ?state: "sold", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def partner_auctions: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def sold_auctions: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def catalog: (?make: String, ?model: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def dealers: (?page: Integer, ?order_by: "title__asc" | "title__desc" | "inventory_count__desc" | "inventory_count__asc", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def dealers_by_location: (?location: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def dealer_showroom: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def filters: (?metro: String, ?browse_category: String, ?dealer: String, ?make: String, ?model: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def listing: (?listing: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def search: (?metro: String, ?browse_category: String, ?dealer: String, ?auction_id: Integer, ?q: String, ?make: String, ?model: String, ?year: Integer, ?min_year: Integer, ?max_year: Integer, ?min_price: Integer, ?max_price: Integer, ?category: Array["exotics" | "classics" | "muscle-cars" | "trucks-suv" | "motorcycles" | "performance-cars" | "restomods-customs"], ?transmission_type: Array["auto" | "manual"], ?seller_type: Array["private_seller" | "dealer"], ?condition: Array["excellent" | "fair" | "good" | "mint" | "project"], ?listing_type: Array["auction" | "hemmings_auctions_only" | "hemmings_auctions_no_reserve" | "hemmings_auctions_reserve_met" | "classified" | "make_offer"], ?listing_status: Array["available" | "sold"], ?country: Array[String], ?zip: String, ?distance: "10" | "50" | "100" | "250" | "500" | "1500", ?images_only: bool, ?prices_only: bool, ?sort: "recommended" | "most_popular" | "newest" | "oldest" | "price_asc" | "price_desc" | "year_asc" | "year_desc", ?page: Integer, ?per_page: "30" | "60" | "90", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def sold_classifieds: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def metros: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def parts_filters: (?q: String, ?category: String, ?sub_category: String, ?make: String, ?model: String, ?listing_seller_id: String, ?seller_type: "dealer" | "private_seller", ?condition: "New" | "New Old Stock" | "Refurbished" | "Used", ?is_buynow: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def part: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def parts: (?q: String, ?category: String, ?sub_category: String, ?make: String, ?model: String, ?listing_seller_id: String, ?seller_type: "dealer" | "private_seller", ?condition: "New" | "New Old Stock" | "Refurbished" | "Used", ?is_buynow: bool, ?sort: "recommended" | "date_new_to_old" | "date_old_to_new" | "price_low_to_high" | "price_high_to_low" | "price_shipping_low_to_high" | "price_shipping_high_to_low", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def price_guide: (?year: Integer, ?make: String, ?model: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def price_guide_selectors: (?make: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class HermesGroup
@@ -2875,6 +3021,8 @@ module Crawlora
     def events: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def match: (?id: Integer, ?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def matches: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def news: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def news_article: (?id: Integer, ?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def player: (?id: Integer, ?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def rankings: (?date: String, ?country: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def results: (?offset: Integer, ?event: Integer, ?team: Integer, ?map: String, ?stars: "1" | "2" | "3" | "4" | "5", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -3116,6 +3264,11 @@ module Crawlora
     def sections: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
+  class IpIntelligenceGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def ipinfo_lookup: (?ip: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
   class IrishIndependentGroup
     def initialize: (Client, Hash[String, String]) -> void
     def irishindependent_article: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -3138,7 +3291,10 @@ module Crawlora
     def initialize: (Client, Hash[String, String]) -> void
     def itchio_browse: (?path: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def itchio_browse_options: (?path: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def itchio_bundle: (?path: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def itchio_catalog: (?classification: "games" | "tools" | "game-assets" | "comics" | "books" | "physical-games" | "soundtracks" | "game-mods" | "misc", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def itchio_creator: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def itchio_devlogs: (?sort: "new-and-popular" | "most-recent" | "most-popular", ?project_type: "games" | "game-assets" | "physical-games" | "tools" | "comics" | "books", ?post_type: "major-update" | "postmortems" | "game-design" | "tech-discussion" | "tutorials" | "post_type-announcement" | "culture" | "marketing", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def itchio_top_rated: (?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def itchio_jams_browse: (?path: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def itchio_jam_calendar: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -3149,6 +3305,11 @@ module Crawlora
     def itchio_jams_results_options: (?path: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def itchio_jams_submission: (?path: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def itchio_project: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def itchio_project_data: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def itchio_project_devlog: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def itchio_sale: (?path: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def itchio_sales: (?type: "sales" | "bundles" | "co-op", ?goal: "all" | "with-goal", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def itchio_search: (?q: String, ?type: "projects" | "jams", ?facets: String, ?jam_state: "before" | "during_submit" | "during_voting" | "finished", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def itchio_tags: (?classification: "games" | "tools" | "game-assets" | "comics" | "books" | "physical-games" | "soundtracks" | "game-mods" | "misc", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
@@ -3443,13 +3604,37 @@ module Crawlora
   class LetterboxdGroup
     def initialize: (Client, Hash[String, String]) -> void
     def film: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def film_members: (?slug: String, ?type: "members" | "fans" | "likes", ?sort: "date" | "date-earliest" | "name" | "popular", ?rating: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def film_rating_histogram: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def film_reviews: (?slug: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def film_reviews: (?slug: String, ?limit: Integer, ?sort: "activity" | "added" | "added-earliest" | "entry-rating" | "entry-rating-lowest", ?rating: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def film_similar: (?slug: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def member: (?username: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def member_film_activity: (?username: String, ?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def options: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def person: (?slug: String, ?role: "actor" | "director", ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def popular: (?period: "day" | "week" | "month" | "year", ?genre: String, ?decade: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def search: (?q: String, ?type: "film", ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
+  class LevelsFyiGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def levelsfyi_cities: (?query: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_communities: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_community_feed: (?type: "trending" | "new", ?community_id: Integer, ?search: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_community_thread: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_companies_by_level: (?job_family_slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_company: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_company_default_country: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_company_search: (?query: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_currencies: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_focus_tags: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_histogram: (?job_family_slug: String, ?location_slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_job_families: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_job_titles: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_locations: (?slugs: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_salaries: (?job_family_slug: String, ?country_ids: String, ?currency: String, ?company_slug: String, ?focus_tag_slug: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_sitemap: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def levelsfyi_top_companies: (?job_family_slug: String, ?country_id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class LichessGroup
@@ -3477,16 +3662,23 @@ module Crawlora
     def limitless_decks: (?q: String, ?rank: "points" | "money" | "day2s" | "cuts" | "wins", ?time: String, ?type: Array["regional" | "international" | "worlds" | "special" | "national" | "cl" | "rl" | "pbl" | "mbl" | "online" | "players_cup" | "invitational"], ?format: String, ?region: Array["eu" | "na" | "la" | "oc" | "asia" | "other"], ?division: Array["ma" | "sr" | "jr"], ?variants: bool, ?page: Integer, ?per_page: "25" | "50" | "100", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_filters: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_games: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def limitless_onepiece_card: (?id: String, ?variant: Integer, ?lang: "en" | "jp", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def limitless_onepiece_cards: (?q: String, ?lang: "en" | "jp" | "all", ?unique: "prints" | "cards" | "text", ?sort: "set" | "id" | "name" | "category" | "color" | "cost" | "power" | "rarity" | "usd" | "eur", ?page: Integer, ?per_page: "25" | "50" | "100", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def limitless_online_metagame: (?game: "PTCG" | "OP" | "DCG" | "POCKET", ?format: String, ?set: String, ?rotation: String, ?combine: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def limitless_online_metagame_filters: (?game: "PTCG" | "OP" | "DCG" | "POCKET", ?format: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_online_pairings: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_online_standings: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_online_tournament: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_online_tournaments: (?game: "PTCG" | "VGC" | "OP" | "DCG" | "FW" | "DBS" | "BSS" | "GUNDAM" | "LORCANA" | "SWU" | "RB" | "POCKET" | "PGO" | "other", ?format: String, ?organizer_id: Integer, ?limit: Integer, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_player: (?id: String, ?source: "global" | "japan", ?all_results: bool, ?time: String, ?type: Array["regional" | "international" | "worlds" | "special" | "national" | "cl" | "rl" | "pbl" | "mbl" | "online" | "players_cup" | "invitational"], ?format: String, ?region: Array["eu" | "na" | "la" | "oc" | "asia" | "other"], ?division: Array["ma" | "sr" | "jr"], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_players: (?q: String, ?rank: "points" | "money" | "day2s" | "cuts" | "wins" | "awards", ?zone: String, ?time: String, ?type: Array["regional" | "international" | "worlds" | "special" | "national" | "cl" | "rl" | "pbl" | "mbl" | "online" | "players_cup" | "invitational"], ?format: String, ?region: Array["eu" | "na" | "la" | "oc" | "asia" | "other"], ?division: Array["ma" | "sr" | "jr"], ?page: Integer, ?per_page: "25" | "50" | "100", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def limitless_pocket_card: (?set: String, ?number: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def limitless_pocket_cards: (?q: String, ?unique: "prints" | "cards", ?sort: "set" | "name" | "type" | "rarity" | "pokedex", ?page: Integer, ?per_page: "25" | "50" | "100", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_tournament: (?id: String, ?source: "global" | "japan", ?division: "masters" | "seniors" | "juniors", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def limitless_tournament_statistics: (?id: String, ?division: "masters" | "seniors" | "juniors", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_tournaments: (?q: String, ?time: String, ?type: Array["regional" | "international" | "worlds" | "special" | "national" | "cl" | "rl" | "pbl" | "mbl" | "online" | "players_cup" | "invitational"], ?format: String, ?region: Array["eu" | "na" | "la" | "oc" | "asia" | "other"], ?page: Integer, ?per_page: "25" | "50" | "100", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def limitless_tournaments_japan: (?page: Integer, ?per_page: "25" | "50" | "100", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def limitless_tournaments_upcoming: (?type: Array["regional" | "international" | "worlds" | "special" | "national" | "cl" | "rl" | "pbl" | "mbl" | "online" | "players_cup" | "invitational"], ?format: String, ?region: Array["eu" | "na" | "la" | "oc" | "asia" | "other"], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def limitless_tournaments_upcoming: (?time: String, ?type: Array["regional" | "international" | "worlds" | "special" | "national" | "cl" | "rl" | "pbl" | "mbl" | "online" | "players_cup" | "invitational"], ?format: String, ?region: Array["eu" | "na" | "la" | "oc" | "asia" | "other"], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class LinkedInGroup
@@ -3504,14 +3696,16 @@ module Crawlora
     def backlinks: (?wiki: String, ?bltitle: String, ?blpageid: Integer, ?blnamespace: Array[String], ?bldir: "ascending" | "descending", ?blfilterredir: "all" | "nonredirects" | "redirects", ?bllimit: String, ?blredirect: bool, ?blcontinue: String, ?continue: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def categories: (?wiki: String, ?acfrom: String, ?acto: String, ?acprefix: String, ?acdir: "ascending" | "descending", ?acmin: Integer, ?acmax: Integer, ?aclimit: String, ?acprop: Array["size" | "hidden"], ?accontinue: String, ?continue: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def category_members: (?wiki: String, ?cmtitle: String, ?cmpageid: Integer, ?cmnamespace: Array[String], ?cmtype: Array["file" | "page" | "subcat"], ?cmprop: Array["ids" | "title" | "sortkey" | "sortkeyprefix" | "type" | "timestamp"], ?cmlimit: String, ?continue: String, ?cmcontinue: String, ?cmsort: "sortkey" | "timestamp", ?cmdir: "asc" | "ascending" | "desc" | "descending" | "newer" | "older", ?cmstart: String, ?cmend: String, ?cmstarthexsortkey: String, ?cmendhexsortkey: String, ?cmstartsortkeyprefix: String, ?cmendsortkeyprefix: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def embeddedin: (?wiki: String, ?eititle: String, ?eipageid: Integer, ?einamespace: Array[String], ?eidir: "ascending" | "descending", ?eifilterredir: "all" | "nonredirects" | "redirects", ?eilimit: String, ?eicontinue: String, ?continue: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def enums: (?wiki: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def links: (?wiki: String, ?titles: Array[String], ?pageids: Array[Integer], ?revids: Array[Integer], ?plnamespace: Array[String], ?pllimit: String, ?plcontinue: String, ?pltitles: Array[String], ?pldir: "ascending" | "descending", ?redirects: bool, ?continue: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def page: (?wiki: String, ?page: String, ?pageid: Integer, ?oldid: Integer, ?section: String, ?redirects: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def prefix_search: (?wiki: String, ?pssearch: String, ?psnamespace: Array[String], ?pslimit: String, ?psoffset: Integer, ?psprofile: "classic" | "engine_autoselect" | "fast-fuzzy" | "fuzzy" | "fuzzy-subphrases" | "normal" | "normal-subphrases" | "strict", ?continue: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def recent_changes: (?wiki: String, ?rcstart: String, ?rcend: String, ?rcdir: "newer" | "older", ?rcnamespace: Array[String], ?rctag: String, ?rcprop: Array["flags" | "ids" | "redirect" | "sha1" | "sizes" | "tags" | "timestamp" | "title"], ?rcshow: Array["!anon" | "!autopatrolled" | "!bot" | "!minor" | "!patrolled" | "!redirect" | "anon" | "autopatrolled" | "bot" | "minor" | "patrolled" | "redirect" | "unpatrolled"], ?rclimit: String, ?rctype: Array["categorize" | "edit" | "external" | "log" | "new"], ?rctoponly: bool, ?rctitle: String, ?rccontinue: String, ?continue: String, ?rcslot: "main", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def recent_changes: (?wiki: String, ?rcstart: String, ?rcend: String, ?rcdir: "newer" | "older", ?rcnamespace: Array[String], ?rctag: String, ?rcprop: Array["comment" | "flags" | "ids" | "loginfo" | "parsedcomment" | "redirect" | "sha1" | "sizes" | "tags" | "timestamp" | "title" | "user" | "userid"], ?rcshow: Array["!anon" | "!autopatrolled" | "!bot" | "!minor" | "!patrolled" | "!redirect" | "anon" | "autopatrolled" | "bot" | "minor" | "patrolled" | "redirect" | "unpatrolled"], ?rclimit: String, ?rctype: Array["categorize" | "edit" | "external" | "log" | "new"], ?rctoponly: bool, ?rctitle: String, ?rccontinue: String, ?continue: String, ?rcslot: "main", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def search: (?wiki: String, ?q: String, ?srnamespace: Array[String], ?srwhat: "nearmatch" | "text" | "title", ?srlimit: String, ?sroffset: Integer, ?continue: String, ?srsort: "create_timestamp_asc" | "create_timestamp_desc" | "incoming_links_asc" | "incoming_links_desc" | "just_match" | "last_edit_asc" | "last_edit_desc" | "none" | "random" | "relevance" | "title_natural_asc" | "title_natural_desc" | "user_random", ?srinfo: Array["rewrittenquery" | "suggestion" | "totalhits"], ?srprop: Array["size" | "wordcount" | "timestamp" | "snippet" | "titlesnippet" | "redirecttitle" | "redirectsnippet" | "sectiontitle" | "sectionsnippet" | "isfilematch" | "categorysnippet" | "extensiondata"], ?srinterwiki: bool, ?srenablerewrites: bool, ?srqiprofile: "classic" | "classic_noboostlinks" | "empty" | "wsum_inclinks" | "wsum_inclinks_pv" | "popular_inclinks_pv" | "popular_inclinks" | "engine_autoselect", ?srqdprofile: "default" | "perfield_builder" | "perfield_builder_relaxed" | "perfield_builder_title_filter" | "engine_autoselect", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def tags: (?wiki: String, ?tgprop: Array["active" | "defined" | "description" | "displayname" | "hitcount" | "source"], ?tglimit: String, ?tgcontinue: String, ?continue: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def wikis: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def wikitext: (?wiki: String, ?titles: Array[String], ?pageids: Array[Integer], ?revids: Array[Integer], ?rvprop: Array["comment" | "content" | "contentmodel" | "flagged" | "flags" | "ids" | "parsedcomment" | "parsetree" | "roles" | "sha1" | "size" | "slotsha1" | "slotsize" | "tags" | "timestamp" | "user" | "userid"], ?rvsection: String, ?rvlimit: String, ?rvstartid: Integer, ?rvendid: Integer, ?rvstart: String, ?rvend: String, ?rvdir: "newer" | "older", ?rvuser: String, ?rvexcludeuser: String, ?rvtag: String, ?rvcontinue: String, ?continue: String, ?redirects: bool, ?infobox: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class MintGroup
@@ -3594,10 +3788,12 @@ module Crawlora
     def categories: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def category: (?slug: "family" | "books" | "games" | "tech" | "food" | "ai" | "running" | "arts" | "climate" | "fitness" | "wellness" | "crypto", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def category_events: (?slug: "family" | "books" | "games" | "tech" | "food" | "ai" | "running" | "arts" | "climate" | "fitness" | "wellness" | "crypto", ?query: String, ?pagination_limit: Integer, ?pagination_cursor: String, ?latitude: Float, ?longitude: Float, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def discover: (?latitude: Float, ?longitude: Float, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def event: (?event_api_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def place: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def place_calendars: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def place_events: (?place_slug: String, ?query: String, ?pagination_limit: Integer, ?pagination_cursor: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def places: (?latitude: Float, ?longitude: Float, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class MacRumorsGroup
@@ -3979,11 +4175,16 @@ module Crawlora
     def motogp_entry_grid_options: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def motogp_event_files: (?event_uuid: String, ?category_uuid: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def motogp_events: (?season_uuid: String, ?is_finished: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def motogp_riders: (?category_uuid: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def motogp_rider: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def motogp_rider_statistics: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def motogp_rider_stats: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def motogp_seasons: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def motogp_sessions: (?event_uuid: String, ?category_uuid: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def motogp_standings: (?season_uuid: String, ?category_uuid: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def motogp_standings_files: (?season_uuid: String, ?category_uuid: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def motogp_starting_grid: (?season_year: Integer, ?shortname: String, ?category_name: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def motogp_teams: (?season_year: Integer, ?category_uuid: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def motogp_world_standings: (?type: "team" | "constructor", ?season_uuid: String, ?category_uuid: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
@@ -4010,9 +4211,21 @@ module Crawlora
   class NascarGroup
     def initialize: (Client, Hash[String, String]) -> void
     def live_feed: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def live_points: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def lap_averages: (?season: Integer, ?series: Integer, ?race: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def lap_notes: (?season: Integer, ?series: Integer, ?race: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def lap_times: (?season: Integer, ?series: Integer, ?race: Integer, ?driver_id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def race_live_feed: (?season: Integer, ?series: Integer, ?race: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def loop_data: (?season: Integer, ?series: Integer, ?race: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pit_stops: (?season: Integer, ?series: Integer, ?race: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def races: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def season_races: (?season: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def schedule: (?season: Integer, ?series: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def series: (?season: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def driver_standings: (?series: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def manufacturer_standings: (?season: Integer, ?series: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def owner_standings: (?season: Integer, ?series: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def tracks: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def race_weekend: (?season: Integer, ?series: Integer, ?race: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
@@ -4230,11 +4443,31 @@ module Crawlora
 
   class NhlGroup
     def initialize: (Client, Hash[String, String]) -> void
+    def countries: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def draft_picks: (?year: String, ?round: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def draft_rankings: (?year: String, ?category: "1" | "2" | "3" | "4", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def edge_goalie: (?player_id: String, ?season: String, ?game_type: "2" | "3", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def edge_skater: (?player_id: String, ?season: String, ?game_type: "2" | "3", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def edge_team: (?team_id: String, ?season: String, ?game_type: "2" | "3", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def gamecenter_boxscore: (?game_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def gamecenter_landing: (?game_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def gamecenter_play_by_play: (?game_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def gamecenter_right_rail: (?game_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def gamecenter_shifts: (?game_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def leaders_goalies: (?season: String, ?game_type: "2" | "3", ?categories: Array["goalsAgainstAverage" | "savePctg" | "shutouts" | "wins"], ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def leaders_skaters: (?season: String, ?game_type: "2" | "3", ?categories: Array["assists" | "faceoffLeaders" | "goals" | "goalsPp" | "goalsSh" | "penaltyMins" | "plusMinus" | "points" | "toi"], ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player: (?player_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player_game_log: (?player_id: String, ?season: String, ?game_type: "2" | "3", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def playoff_bracket: (?year: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def roster: (?team: String, ?season: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def roster_seasons: (?team: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def schedule: (?date: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def scores: (?date: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def seasons: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def standings: (?date: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def stats: (?entity: "skater" | "goalie" | "team", ?report: String, ?report_type: "season" | "game", ?aggregate: bool, ?season_from: String, ?season_to: String, ?game_type: "2" | "3", ?position: "C" | "L" | "R" | "D" | "F", ?nationality: String, ?shoots_catches: "L" | "R", ?franchise_id: String, ?team_id: String, ?player_id: String, ?rookie: bool, ?active: bool, ?home_road: "H" | "R", ?opponent_franchise_id: String, ?date_from: String, ?date_to: String, ?decision: "W" | "L" | "O", ?filter: Array[String], ?sort: Array[String], ?start: Integer, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def stats_config: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def teams: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class NikeGroup
@@ -4645,8 +4878,15 @@ module Crawlora
     def pgatour_cup_options: (?cup_id: String, ?year: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pgatour_leaderboard: (?tour: "R" | "S" | "H" | "Y", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pgatour_players: (?tour: "R" | "S" | "H" | "Y", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pgatour_player: (?player_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pgatour_player_career: (?player_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pgatour_player_results: (?player_id: String, ?type: "season" | "tournament" | "course" | "majors" | "career", ?tour: String, ?season: String, ?tournament_id: String, ?course_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pgatour_player_stats: (?player_id: String, ?tour: String, ?season: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pgatour_schedule: (?tour: "R" | "S" | "H" | "Y", ?season: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pgatour_schedule_seasons: (?tour: "R" | "S" | "H" | "Y", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pgatour_scorecard: (?tournament_id: String, ?player_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pgatour_scorecard_stats: (?tournament_id: String, ?player_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pgatour_shot_details: (?tournament_id: String, ?player_id: String, ?round: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pgatour_stats: (?tour: "R" | "S" | "H" | "Y", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pgatour_stat_detail: (?stat_id: String, ?tour: "R" | "S" | "H" | "Y", ?year: Integer, ?query_type: "THROUGH_EVENT" | "EVENT_ONLY", ?tournament_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pgatour_stat_options: (?stat_id: String, ?tour: "R" | "S" | "H" | "Y", ?year: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -4693,6 +4933,16 @@ module Crawlora
     def physorg_headlines: (?section: "nanotech-news" | "physics-news" | "space-news" | "earth-news" | "chemistry-news" | "biology-news" | "science-news" | "breaking" | "editorials", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def physorg_news: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def physorg_sections: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
+  class PineDramaGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def pinedrama_browse: (?cursor: String, ?count: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pinedrama_drama: (?collection_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pinedrama_filters: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pinedrama_home: (?scene: "1" | "5", ?cursor: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pinedrama_recent: (?days: "7" | "30", ?cursor: String, ?count: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pinedrama_scenes: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class MetaGroup
@@ -5045,6 +5295,21 @@ module Crawlora
     def sections: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
+  class RateMyProfessorsGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def ratemyprofessors_professor_courses: (?professor_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ratemyprofessors_professor_profile: (?professor_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ratemyprofessors_professor_ratings: (?professor_id: String, ?first: Integer, ?after: String, ?course: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ratemyprofessors_related_professors: (?professor_id: String, ?first: Integer, ?after: String, ?last: Integer, ?before: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ratemyprofessors_professor_search: (?q: String, ?school_id: String, ?department_id: String, ?fallback: bool, ?first: Integer, ?after: String, ?last: Integer, ?before: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ratemyprofessors_professor_department_filters: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ratemyprofessors_rating_tags: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ratemyprofessors_school_departments: (?school_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ratemyprofessors_school_profile: (?school_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ratemyprofessors_school_ratings: (?school_id: String, ?first: Integer, ?after: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def ratemyprofessors_school_search: (?q: String, ?first: Integer, ?after: String, ?last: Integer, ?before: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
   class RawStoryGroup
     def initialize: (Client, Hash[String, String]) -> void
     def rawstory_article: (?url: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -5376,6 +5641,32 @@ module Crawlora
     def screenrant_sections: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
+  class ScryfallGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def bulk_index: (?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def bulk: (?type: "oracle_cards" | "unique_artwork" | "default_cards" | "all_cards" | "rulings" | "art_tags" | "oracle_tags", ?id: String, ?format: "json" | "file", ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def autocomplete: (?q: String, ?include_extras: bool, ?format: "json", ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def collection: (?request: String, ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def card: (?kind: "id" | "collector" | "multiverse" | "mtgo" | "arena" | "tcgplayer" | "cardmarket", ?id: String, ?set: String, ?collector_number: String, ?lang: "en" | "es" | "fr" | "de" | "it" | "pt" | "ja" | "ko" | "ru" | "zhs" | "zht" | "he" | "la" | "grc" | "ar" | "sa" | "ph" | "qya" | "dw" | "tlh", ?format: "json" | "text" | "image", ?face: "back", ?version: "png" | "small" | "normal" | "large" | "border_crop" | "art_crop" | "thumb" | "grid" | "display" | "crop" | "art", ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def manifest: (?lang: "en" | "es" | "fr" | "de" | "it" | "pt" | "ja" | "ko" | "ru" | "zhs" | "zht" | "he" | "la" | "grc" | "ar" | "sa" | "ph" | "qya" | "dw" | "tlh", ?order: "released" | "imageupdated", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def named: (?exact: String, ?fuzzy: String, ?set: String, ?format: "json" | "text" | "image", ?face: "back", ?version: "png" | "small" | "normal" | "large" | "border_crop" | "art_crop" | "thumb" | "grid" | "display" | "crop" | "art", ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def random: (?q: String, ?format: "json" | "text" | "image", ?face: "back", ?version: "png" | "small" | "normal" | "large" | "border_crop" | "art_crop" | "thumb" | "grid" | "display" | "crop" | "art", ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def rulings: (?kind: "id" | "collector" | "multiverse" | "mtgo" | "arena", ?id: String, ?set: String, ?collector_number: String, ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def search: (?q: String, ?unique: "cards" | "art" | "prints", ?order: "name" | "set" | "released" | "rarity" | "color" | "usd" | "tix" | "eur" | "cmc" | "power" | "toughness" | "edhrec" | "penny" | "artist" | "review", ?dir: "auto" | "asc" | "desc", ?include_extras: bool, ?include_multilingual: bool, ?include_variations: bool, ?page: Integer, ?format: "json" | "csv", ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def advanced_filters: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def catalog: (?name: "card-names" | "artist-names" | "word-bank" | "supertypes" | "card-types" | "artifact-types" | "battle-types" | "creature-types" | "enchantment-types" | "land-types" | "planeswalker-types" | "spell-types" | "powers" | "toughnesses" | "loyalties" | "keyword-abilities" | "keyword-actions" | "ability-words" | "flavor-words" | "watermarks", ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def filters: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def migrations: (?page: Integer, ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def migration: (?id: String, ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def sets: (?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def set: (?kind: "code" | "id" | "tcgplayer", ?id: String, ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def symbology: (?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def parse_mana: (?cost: String, ?pretty: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def tagger_filters: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def printing_tag: (?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def tags: (?type: "art_tags" | "oracle_tags", ?id: String, ?slug: String, ?alias: String, ?page: Integer, ?per_page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
   class SeatGeekGroup
     def initialize: (Client, Hash[String, String]) -> void
     def seatgeek_categories: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -5429,6 +5720,15 @@ module Crawlora
 
   class SerebiiGroup
     def initialize: (Client, Hash[String, String]) -> void
+    def abilitydex_ability: (?ability: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def abilitydex_ability_list: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def attackdex_move: (?edition: "rby" | "gs" | "rs" | "dp" | "bw" | "xy" | "sm" | "swsh" | "sv" | "champions", ?move: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def attackdex_move_list: (?edition: "rby" | "gs" | "rs" | "dp" | "bw" | "xy" | "sm" | "swsh" | "sv" | "champions", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def itemdex_item: (?item: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def itemdex_item_list: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def news: (?month: String, ?date: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pokedex_pokemon: (?edition: "rby" | "gs" | "rs" | "dp" | "bw" | "xy" | "sm" | "swsh" | "sv" | "champions", ?pokemon: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pokedex_pokemon_list: (?edition: "rby" | "gs" | "rs" | "dp" | "bw" | "xy" | "sm" | "swsh" | "sv" | "champions", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_event_detail_community_day: (?filename: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_eggs: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_event_categories: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -5440,12 +5740,17 @@ module Crawlora
     def pokemongo_event_detail_incense_day: (?filename: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_event_detail_research_day: (?filename: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_event_detail_max_battle_day: (?filename: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pokemongo_pokemon: (?number: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pokemongo_pokemon_list: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_raid_bosses: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_event_detail_raid_day: (?filename: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_event_detail_real_life: (?filename: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_spotlight_hours: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def pokemongo_team_go_rocket: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_event_detail_ticket: (?filename: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def pokemongo_unown_events: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def scarletviolet_tera_raid_events: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def serial_codes: (?game: "scarletviolet" | "legendsz-a" | "pokemonchampions" | "pokemonpokopia" | "swordshield" | "brilliantdiamondshiningpearl" | "legendsarceus" | "letsgopikachueevee" | "ultrasunultramoon" | "sunmoon" | "xy", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class SevenNewsAustraliaGroup
@@ -5582,15 +5887,35 @@ module Crawlora
 
   class SkyscannerGroup
     def initialize: (Client, Hash[String, String]) -> void
+    def carhire_airport_deals: (?airport_code: String, ?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def carhire_autosuggest: (?query: String, ?market: String, ?locale: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def carhire_city_deals: (?entity_id: String, ?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def currencies: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def drops: (?origin: String, ?adults: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8", ?children_ages: String, ?market: String, ?locale: String, ?currency: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def flight_board: (?airport: String, ?direction: "arrivals" | "departures", ?market: String, ?locale: String, ?include_flight_tracker_urls: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def flights_explore: (?origin: String, ?destination: String, ?depart: String, ?return: String, ?adults: Integer, ?child_ages: String, ?cabin_class: "economy" | "premium_economy" | "business" | "first", ?bucket: "CHEAPEST_FLIGHTS" | "DIRECT" | "POPULAR" | "UNDERRATED_DESTINATIONS" | "BEACH" | "ART_AND_CULTURE" | "GREAT_FOOD" | "OUTDOOR_ADVENTURES" | "NIGHTLIFE_AND_ENTERTAINMENT", ?market: String, ?locale: String, ?currency: String, ?limit: Integer, ?offset: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def flights_options: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def flights_price_calendar: (?origin: String, ?destination: String, ?from: String, ?to: String, ?market: String, ?locale: String, ?currency: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def flights_price_calendar_months: (?origin: String, ?destination: String, ?direct_only: bool, ?market: String, ?locale: String, ?currency: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def flights_search: (?origin: String, ?destination: String, ?depart_date: String, ?return_date: String, ?legs: String, ?adults: Integer, ?child_ages: String, ?cabin_class: "economy" | "premium_economy" | "business" | "first", ?nearby_origin_airports: bool, ?nearby_destination_airports: bool, ?bags: String, ?market: String, ?locale: String, ?currency: String, ?sort: "best" | "cheapest" | "fastest" | "departure_outbound_asc" | "departure_inbound_asc", ?stops: String, ?airlines: String, ?alliances: String, ?max_duration: Integer, ?outbound_departure: String, ?inbound_departure: String, ?layover_airports: String, ?max_layover: Integer, ?greener_only: bool, ?limit: Integer, ?offset: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def flight_status: (?flight_number: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def home_feed: (?market: String, ?locale: String, ?currency: String, ?last_origin: String, ?last_destination: String, ?personalised: bool, ?sponsored_preview_id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def hotels_autosuggest: (?query: String, ?market: String, ?locale: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def hotels_detail: (?hotel_id: String, ?market: String, ?locale: String, ?currency: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def hotels_options: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def hotels_price_insights: (?entity_id: String, ?entity_type: "City" | "District" | "Airport" | "Hotel", ?checkin: String, ?checkout: String, ?baseline_price: Float, ?market: String, ?locale: String, ?currency: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def hotels_prices: (?hotel_id: String, ?entity_id: String, ?checkin: String, ?checkout: String, ?adults: Integer, ?rooms: Integer, ?child_ages: String, ?market: String, ?locale: String, ?currency: String, ?price_type: "per_night" | "total", ?providers: String, ?room_types: String, ?bed_types: String, ?meal_plans: String, ?free_cancellation: bool, ?family_friendly: bool, ?price_min: Float, ?price_max: Float, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def hotels_reviews: (?hotel_id: String, ?locale: String, ?sort: "recommended" | "rating_desc" | "rating_asc" | "most_recent", ?rating: "rating_excellent" | "rating_good" | "rating_average" | "rating_below_average", ?language: String, ?guest_type: "family" | "couple" | "business" | "solo" | "group" | "other", ?source: String, ?tag: String, ?limit: Integer, ?offset: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def hotels_search: (?entity_id: String, ?checkin: String, ?checkout: String, ?adults: Integer, ?rooms: Integer, ?child_ages: String, ?market: String, ?locale: String, ?currency: String, ?sort: "best" | "price_asc" | "price_desc" | "distance" | "guest_rating" | "stars_desc" | "stars_asc", ?price_type: "per_night" | "total", ?stars: String, ?guest_rating: "3" | "3.5" | "4" | "4.5" | "5", ?price_min: Float, ?price_max: Float, ?free_cancellation: bool, ?breakfast_included: bool, ?accommodation_types: String, ?amenities: String, ?meal_plans: String, ?guest_types: String, ?room_types: String, ?chains: String, ?districts: String, ?partners: String, ?labels: String, ?discounts_only: bool, ?limit: Integer, ?offset: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def locales: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def markets: (?locale: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def place_entities: (?entity_ids: String, ?locale: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def places_autosuggest: (?query: String, ?destination: bool, ?cities_airports_only: bool, ?market: String, ?locale: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def savings_generator_destinations: (?origin: String, ?month: "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11", ?locale: "en-US" | "fr-FR" | "nl-NL" | "de-DE" | "es-ES" | "it-IT" | "ar-AE" | "en-GB" | "en-CA" | "en-AU" | "ko-KR" | "en-SG" | "en-IN", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def savings_generator_insights: (?origin: String, ?destination: String, ?month: "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11", ?locale: "en-US" | "fr-FR" | "nl-NL" | "de-DE" | "es-ES" | "it-IT" | "ar-AE" | "en-GB" | "en-CA" | "en-AU" | "ko-KR" | "en-SG" | "en-IN", ?currency: "GBP" | "USD" | "EUR" | "SAR" | "CAD" | "AED" | "KRW" | "SGD" | "INR" | "AUD", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def savings_generator_months: (?locale: "en-US" | "fr-FR" | "nl-NL" | "de-DE" | "es-ES" | "it-IT" | "ar-AE" | "en-GB" | "en-CA" | "en-AU" | "ko-KR" | "en-SG" | "en-IN", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def savings_generator_origins: (?locale: "en-US" | "fr-FR" | "nl-NL" | "de-DE" | "es-ES" | "it-IT" | "ar-AE" | "en-GB" | "en-CA" | "en-AU" | "ko-KR" | "en-SG" | "en-IN", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def savings_generator_settings: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class SkySportsGroup
@@ -5775,6 +6100,32 @@ module Crawlora
     def sofascore_venue_events: (?id: String, ?direction: "next" | "last", ?sport: "all" | "american-football" | "aussie-rules" | "badminton" | "bandy" | "baseball" | "basketball" | "beach-volley" | "cricket" | "darts" | "esports" | "floorball" | "football" | "futsal" | "handball" | "ice-hockey" | "mma" | "minifootball" | "padel" | "rugby" | "snooker" | "table-tennis" | "tennis" | "volleyball" | "waterpolo", ?page: Integer, ?tournament: String, ?season: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
+  class SongkickGroup
+    def initialize: (Client, Hash[String, String]) -> void
+    def artist_calendar: (?artist: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def artist_gigography: (?artist: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def leaderboard: (?board: "trending_artists" | "popular_artists", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def artist_media: (?artist: String, ?kind: "photo" | "video", ?page: Integer, ?per_page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def artist: (?artist: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def similar_concerts: (?artist: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def event: (?kind: "concert" | "festival" | "livestream", ?event: String, ?festival: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def festivals: (?country: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def festival: (?festival: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def filters: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def genre_guide: (?genre: "rock" | "hip-hop" | "pop" | "metal" | "electronic" | "country" | "comedy", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def livestreams: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def media: (?kind: "photo" | "video", ?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def metros: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def metro_calendar: (?metro: String, ?genre: "rock" | "comedy" | "pop" | "hip-hop" | "r-and-b" | "indie-alternative" | "electronic" | "country" | "classical" | "metal" | "latin" | "folk" | "jazz" | "funk-soul" | "reggae", ?period: String, ?min_date: String, ?max_date: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def search: (?q: String, ?type: "events" | "past_events" | "artists" | "venues" | "cities", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def sitemap: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def sitemap_file: (?path: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def suggestions: (?q: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def venue_calendar: (?venue: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def venue_gigography: (?venue: String, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def venue: (?venue: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+  end
+
   class SonicGroup
     def initialize: (Client, Hash[String, String]) -> void
     def availability: (?store_id: String, ?fulfillment: "PICKUP" | "DELIVERY", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -5828,6 +6179,7 @@ module Crawlora
     def speedrun_categories: (?id: String, ?miscellaneous: bool, ?orderby: "name" | "miscellaneous" | "pos", ?direction: "asc" | "desc", ?embed: Array["game" | "variables"], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def speedrun_levels: (?id: String, ?orderby: "name" | "pos", ?direction: "asc" | "desc", ?embed: Array["categories" | "variables"], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def speedrun_records: (?id: String, ?max: Integer, ?offset: Integer, ?top: Integer, ?skip_empty: bool, ?embed: Array["game" | "category" | "level" | "platforms" | "regions" | "variables"], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def speedrun_game_summary: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def speedrun_variables: (?id: String, ?orderby: "name" | "mandatory" | "user-defined" | "pos", ?direction: "asc" | "desc", ?embed: Array["game"], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def speedrun_game_leaderboard: (?game: String, ?category: String, ?embed: Array["game" | "category" | "level" | "platforms" | "regions" | "variables"], ?top: Integer, ?platform: String, ?region: String, ?emulators: bool, ?video_only: bool, ?timing: "realtime" | "realtime_noloads" | "ingame", ?date: String, ?variables: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def speedrun_level_leaderboard: (?game: String, ?category: String, ?level: String, ?embed: Array["game" | "category" | "level" | "platforms" | "regions" | "variables"], ?top: Integer, ?platform: String, ?region: String, ?emulators: bool, ?video_only: bool, ?timing: "realtime" | "realtime_noloads" | "ingame", ?date: String, ?variables: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -5839,6 +6191,9 @@ module Crawlora
     def speedrun_runs: (?game: String, ?category: String, ?level: String, ?platform: String, ?region: String, ?emulated: bool, ?status: "new" | "verified" | "rejected", ?orderby: "game" | "category" | "level" | "platform" | "region" | "emulated" | "date" | "submitted" | "status" | "verify-date", ?direction: "asc" | "desc", ?max: Integer, ?offset: Integer, ?embed: Array["game" | "category" | "level" | "platform" | "region"], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def speedrun_runs_options: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def speedrun_run: (?id: String, ?embed: Array["game" | "category" | "level" | "platform" | "region"], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def speedrun_series: (?name: String, ?abbreviation: String, ?orderby: "name.int" | "name.jap" | "abbreviation" | "created", ?direction: "asc" | "desc", ?max: Integer, ?offset: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def speedrun_series_detail: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def speedrun_series_games: (?id: String, ?name: String, ?abbreviation: String, ?released: Integer, ?platform: String, ?region: String, ?gametype: String, ?genre: String, ?engine: String, ?developer: String, ?publisher: String, ?orderby: "name.int" | "name.jap" | "abbreviation" | "released" | "created" | "similarity", ?direction: "asc" | "desc", ?_bulk: bool, ?romhack: bool, ?embed: Array["categories" | "levels" | "variables" | "platforms" | "regions" | "gametypes" | "genres" | "engines" | "developers" | "publishers"], ?max: Integer, ?offset: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class SportingNewsGroup
@@ -5914,8 +6269,26 @@ module Crawlora
 
   class SpotHeroGroup
     def initialize: (Client, Hash[String, String]) -> void
-    def spothero_monthly_search: (?oversize: String, ?page_size: String, ?include_walking_distance: String, ?sort_by: String, ?lat: String, ?lon: String, ?starts: String, ?show_unavailable: String, ?max_distance_meters: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def spothero_transient_search: (?oversize: String, ?page_size: String, ?max_distance_meters: String, ?lat: String, ?lon: String, ?include_walking_distance: String, ?starts: String, ?ends: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_airport_search: (?iata: String, ?starts: String, ?ends: String, ?oversize: bool, ?page_size: Integer, ?after: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_airports: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_airport: (?iata: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_cities: (?lat: String, ?lon: String, ?order: "asc" | "desc", ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_city: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_city_destination: (?city: String, ?slug: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_destination_categories: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_destinations: (?city_id: Integer, ?category: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11" | "12" | "13" | "14" | "47" | "48" | "49" | "82" | "83" | "84" | "117" | "150" | "neighborhood" | "theaters-and-venues" | "landmark" | "airport" | "hotel" | "restaurant" | "points-of-interest" | "university-parking" | "stadium" | "festival" | "office-buildings" | "boroughs" | "businesses" | "fitness" | "condo-buildings" | "intersections" | "parking-spots" | "addresses" | "zip-codes" | "travel" | "cities" | "Cruise", ?title: String, ?page: Integer, ?page_size: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_destination: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_destination_rates: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_events: (?destination_id: Integer, ?starts: String, ?ends: String, ?page: Integer, ?page_size: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_events_nearby: (?lat: String, ?lon: String, ?country: "us" | "ca", ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_events_search: (?query: String, ?lat: String, ?lon: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_event: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_facility: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_facility_monthly: (?id: Integer, ?starts: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_facility_transient: (?id: Integer, ?starts: String, ?ends: String, ?oversize: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_monthly_search: (?lat: String, ?lon: String, ?starts: String, ?page_size: Integer, ?oversize: "true" | "false", ?max_distance_meters: Integer, ?include_walking_distance: "true" | "false", ?show_unavailable: "true" | "false", ?sort_by: "relevance", ?after: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_search_params: (?query: String, ?lat: String, ?lon: String, ?monthly: bool, ?starts: String, ?ends: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def spothero_transient_search: (?lat: String, ?lon: String, ?starts: String, ?ends: String, ?page_size: Integer, ?oversize: "true" | "false", ?max_distance_meters: Integer, ?include_walking_distance: "true" | "false", ?show_unavailable: "true" | "false", ?after: String, ?overflow_candidates: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class SpotifyPodcastsGroup
@@ -6443,7 +6816,6 @@ module Crawlora
     def video_comments: (?aweme_id: String, ?cursor: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def creative_center_filters: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def creative_center_hashtags: (?country_code: String, ?period: "7" | "30" | "90", ?industry_id: "10000000000" | "11000000000" | "12000000000" | "13000000000" | "14000000000" | "15000000000" | "17000000000" | "18000000000" | "19000000000" | "21000000000" | "22000000000" | "23000000000" | "24000000000" | "25000000000" | "26000000000" | "27000000000" | "28000000000" | "29000000000", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def creative_center_top_content: (?include_comments: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def creative_center_videos: (?country_code: String, ?period: "7" | "30", ?sort_by: "views" | "engagement" | "six_second_views", ?content_label_id: String, ?content_label_ids: Array["11002" | "11003" | "11010" | "11013" | "11015"], ?organic_only: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def explore: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def challenge: (?name: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -6947,12 +7319,19 @@ module Crawlora
 
   class WebtoonGroup
     def initialize: (Client, Hash[String, String]) -> void
-    def genre: (?genre: "action" | "comedy" | "drama" | "fantasy" | "graphic_novel" | "heartwarming" | "historical" | "horror" | "mystery" | "romance" | "sf" | "slice_of_life" | "super_hero" | "sports" | "supernatural" | "thriller" | "tiptoon", ?sort: "MANA" | "LIKEIT" | "UPDATE", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def genres: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def originals: (?day: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday" | "complete", ?sort: "MANA" | "LIKEIT" | "UPDATE", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def rankings: (?tab: "trending" | "popular" | "originals" | "canvas", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def search: (?keyword: String, ?scope: "all" | "originals" | "canvas", ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
-    def series: (?title_no: Integer, ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def canvas: (?genre_tab: "ALL" | "ACTION" | "ALL_AGES" | "ANIMALS" | "BL_GL" | "COMEDY" | "CRIME_MYSTERY" | "DRAMA" | "FANTASY" | "HEARTWARMING" | "HISTORICAL" | "HORROR" | "INSPIRATIONAL" | "POST_APOCALYPTIC" | "ROMANCE" | "ROMANTIC_FANTASY" | "SCHOOL" | "SF" | "SHORT_STORY" | "SLICE_OF_LIFE" | "SPORTS" | "SUPERNATURAL" | "SUPER_HERO" | "THRILLER" | "TIPTOON" | "ZOMBIES", ?sort: "MANA" | "LIKEIT" | "UPDATE", ?page: Integer, ?language: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def comment_replies: (?comment_id: String, ?limit: Integer, ?cursor: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def comments: (?title_no: Integer, ?episode_no: Integer, ?type: "originals" | "canvas", ?sort: "newest" | "top", ?limit: Integer, ?cursor: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def creator: (?creator_id: String, ?language: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def episode_likes: (?title_no: Integer, ?episodes: String, ?type: "originals" | "canvas", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def episodes_feed: (?title_no: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def genre: (?genre: String, ?sort: "MANA" | "LIKEIT" | "UPDATE", ?language: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def genres: (?language: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def locales: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def originals: (?day: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday" | "complete", ?sort: "MANA" | "LIKEIT" | "UPDATE", ?language: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def rankings: (?tab: "trending" | "popular" | "originals" | "canvas", ?language: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def search: (?keyword: String, ?scope: "all" | "originals" | "canvas", ?page: Integer, ?language: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def series: (?title_no: Integer, ?page: Integer, ?type: "originals" | "canvas", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class WendysGroup
@@ -7032,18 +7411,32 @@ module Crawlora
 
   class WtaGroup
     def initialize: (Client, Hash[String, String]) -> void
+    def coaches: (?page: Integer, ?page_size: Integer, ?sort: "asc" | "desc", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def coach: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def countries: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def match_states: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player_search: (?q: String, ?nationality: String, ?sort: "asc" | "desc", ?page: Integer, ?page_size: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player_detailed: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player_head_to_head: (?id: Integer, ?opponent_id: Integer, ?sort: "asc" | "desc", ?surface: "hard" | "clay" | "grass" | "carpet", ?finals_only: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player_matches: (?id: Integer, ?page: Integer, ?page_size: Integer, ?sort: "asc" | "desc", ?type: "S" | "D", ?year: Integer, ?tournament_group_id: Integer, ?surface: "hard" | "clay" | "grass" | "carpet", ?finals_only: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player_performance: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player_ranking_history: (?id: Integer, ?from: String, ?to: String, ?aggregation: Array["weekly" | "yearly" | "yearlyTopRank"], ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player_records: (?id: Integer, ?type: "S" | "D", ?surface: "hard" | "clay" | "grass" | "carpet", ?level: "Grand Slam" | "WTA 1000" | "WTA 500" | "WTA 250" | "WTA 125" | "Finals" | "Other", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player_tournament_groups: (?id: Integer, ?year: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def player_year: (?id: Integer, ?year: Integer, ?surface: "hard" | "clay" | "grass", ?finals_only: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def rankings: (?view: "singles" | "doubles" | "race-singles" | "race-doubles", ?country: String, ?at: String, ?type: "rankSingles" | "rankDoubles" | "RankChampSingles" | "LastName" | "BirthDate" | "TournCountSingles" | "TournCountDoubles" | "TournCountChamps" | "PointsSingles" | "PointsDoubles" | "PointsChamps" | "rank" | "points", ?sort: "asc" | "desc", ?page: Integer, ?page_size: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def season_stats_options: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def season_stats: (?year: Integer, ?metric: "Current_Rank" | "MatchCount" | "Aces" | "Double_Faults" | "first_serve_percent" | "first_serve_won_percent" | "second_serve_won_percent" | "service_points_won_percent" | "breakpoint_saved_percent" | "service_games_won_percent" | "first_return_percent" | "second_return_percent" | "return_games_won_percent" | "breakpoint_converted_percent" | "return_points_won_percent", ?page: Integer, ?page_size: Integer, ?sort: "asc" | "desc", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def tournament_seasons: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def tournaments: (?season: Integer, ?from: String, ?to: String, ?page_size: Integer, ?level: Array["WTA 500" | "WTA 250" | "Grand Slam" | "WTA 1000" | "Finals" | "International" | "Premier" | "Premier 5" | "Premier Mandatory" | "ITF" | "WTA 125"], ?surface: Array["Hard" | "Clay" | "Grass" | "Carpet"], ?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def tournament_winners: (?group_id: Integer, ?year: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def tournament: (?group_id: Integer, ?year: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def tournament_draws: (?group_id: Integer, ?year: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def tournament_matches: (?group_id: Integer, ?year: Integer, ?states: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def tournament_order_of_play: (?group_id: Integer, ?year: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def tournament_players: (?group_id: Integer, ?year: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def tournament_standings: (?group_id: Integer, ?year: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class XGroup
