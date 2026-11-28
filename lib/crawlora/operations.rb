@@ -125023,6 +125023,59 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "nba-all-time-leaders" => {
+      "id" => "nba-all-time-leaders",
+      "method" => "GET",
+      "path" => "/nba/all-time-leaders",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "league_id",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "00"
+          ]
+        },
+        {
+          "name" => "per_mode",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "PerGame",
+            "Totals"
+          ]
+        },
+        {
+          "name" => "season_type",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Regular Season",
+            "Playoffs",
+            "Pre Season",
+            "All Star"
+          ]
+        },
+        {
+          "name" => "top_x",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "nba-box-score" => {
       "id" => "nba-box-score",
       "method" => "GET",
@@ -125166,6 +125219,32 @@ module Crawlora
           "name" => "end_period",
           "in" => "query",
           "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-box-score-matchups" => {
+      "id" => "nba-box-score-matchups",
+      "method" => "GET",
+      "path" => "/nba/box-score-matchups",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "game_id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
         }
       ],
       "formParams" => [],
@@ -125403,6 +125482,39 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "nba-cup-standings" => {
+      "id" => "nba-cup-standings",
+      "method" => "GET",
+      "path" => "/nba/cup-standings",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "league_id",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "00"
+          ]
+        },
+        {
+          "name" => "season",
+          "in" => "query",
+          "type" => "string"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "nba-draft-combine-anthro" => {
       "id" => "nba-draft-combine-anthro",
       "method" => "GET",
@@ -125422,6 +125534,137 @@ module Crawlora
           "enum" => [
             "00"
           ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-draft-combine-drills" => {
+      "id" => "nba-draft-combine-drills",
+      "method" => "GET",
+      "path" => "/nba/draft-combine-drills",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "season_year",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "league_id",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "00"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-draft-combine-spot-shooting" => {
+      "id" => "nba-draft-combine-spot-shooting",
+      "method" => "GET",
+      "path" => "/nba/draft-combine-spot-shooting",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "season_year",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "league_id",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "00"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-draft-history" => {
+      "id" => "nba-draft-history",
+      "method" => "GET",
+      "path" => "/nba/draft-history",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "league_id",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "00"
+          ]
+        },
+        {
+          "name" => "season",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "team_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "round_num",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "round_pick",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "overall_pick",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "top_x",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "college",
+          "in" => "query",
+          "type" => "string"
         }
       ],
       "formParams" => [],
@@ -125500,6 +125743,502 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-game-finder" => {
+      "id" => "nba-game-finder",
+      "method" => "GET",
+      "path" => "/nba/game-finder",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "player_or_team",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "T",
+            "P"
+          ]
+        },
+        {
+          "name" => "league_id",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "00"
+          ]
+        },
+        {
+          "name" => "season",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "season_type",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Regular Season",
+            "Playoffs",
+            "Pre Season",
+            "All Star",
+            "PlayIn"
+          ]
+        },
+        {
+          "name" => "date_from",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "date_to",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "team_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "vs_team_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "player_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "outcome",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "W",
+            "L"
+          ]
+        },
+        {
+          "name" => "conference",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name" => "vs_conference",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name" => "division",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name" => "vs_division",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name" => "draft_year",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "draft_round",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "draft_number",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "gt_pts",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_pts",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_pts",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_ast",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_ast",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_ast",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_reb",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_reb",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_reb",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_oreb",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_oreb",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_oreb",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_dreb",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_dreb",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_dreb",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_stl",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_stl",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_stl",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_blk",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_blk",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_blk",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_tov",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_tov",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_tov",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_pf",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_pf",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_pf",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_minutes",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_minutes",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_minutes",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_fgm",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_fgm",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_fgm",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_fga",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_fga",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_fga",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_fg3m",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_fg3m",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_fg3m",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_fg3a",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_fg3a",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_fg3a",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_ftm",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_ftm",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_ftm",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_fta",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_fta",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_fta",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_dd",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_dd",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_dd",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_td",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_td",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_td",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_fg_pct",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_fg_pct",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_fg_pct",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_fg3_pct",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_fg3_pct",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_fg3_pct",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "gt_ft_pct",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "lt_ft_pct",
+          "in" => "query",
+          "type" => "number"
+        },
+        {
+          "name" => "eq_ft_pct",
+          "in" => "query",
+          "type" => "number"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-game-rotation" => {
+      "id" => "nba-game-rotation",
+      "method" => "GET",
+      "path" => "/nba/game-rotation",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "game_id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "league_id",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "00"
+          ]
         }
       ],
       "formParams" => [],
@@ -125844,6 +126583,108 @@ module Crawlora
           "type" => "string",
           "enum" => [
             "DATE"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-league-leaders" => {
+      "id" => "nba-league-leaders",
+      "method" => "GET",
+      "path" => "/nba/league-leaders",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "stat_category",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "PTS",
+            "FGM",
+            "FGA",
+            "FG_PCT",
+            "FG3M",
+            "FG3A",
+            "FG3_PCT",
+            "FTM",
+            "FTA",
+            "FT_PCT",
+            "OREB",
+            "DREB",
+            "REB",
+            "AST",
+            "STL",
+            "BLK",
+            "TOV",
+            "PF",
+            "EFF",
+            "AST_TOV",
+            "STL_TOV",
+            "MIN"
+          ]
+        },
+        {
+          "name" => "league_id",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "00"
+          ]
+        },
+        {
+          "name" => "season",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "season_type",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Regular Season",
+            "Playoffs",
+            "Pre Season",
+            "PlayIn"
+          ]
+        },
+        {
+          "name" => "per_mode",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Totals",
+            "PerGame",
+            "Per48"
+          ]
+        },
+        {
+          "name" => "scope",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "S",
+            "Rookies",
+            "RS"
+          ]
+        },
+        {
+          "name" => "active_flag",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Yes",
+            "No"
           ]
         }
       ],
@@ -215868,20 +216709,28 @@ module Crawlora
       "nationalpost_sections" => "nationalpost-sections"
     },
     "nba" => {
+      "all_time_leaders" => "nba-all-time-leaders",
       "box_score" => "nba-box-score",
       "box_score_advanced" => "nba-box-score-advanced",
       "box_score_defensive" => "nba-box-score-defensive",
       "box_score_four_factors" => "nba-box-score-four-factors",
+      "box_score_matchups" => "nba-box-score-matchups",
       "box_score_misc" => "nba-box-score-misc",
       "box_score_player_track" => "nba-box-score-player-track",
       "box_score_scoring" => "nba-box-score-scoring",
       "box_score_summary" => "nba-box-score-summary",
       "box_score_usage" => "nba-box-score-usage",
       "common_all_players" => "nba-common-all-players",
+      "cup_standings" => "nba-cup-standings",
       "draft_combine_anthro" => "nba-draft-combine-anthro",
+      "draft_combine_drills" => "nba-draft-combine-drills",
+      "draft_combine_spot_shooting" => "nba-draft-combine-spot-shooting",
+      "draft_history" => "nba-draft-history",
       "enums" => "nba-enums",
       "franchise_history" => "nba-franchise-history",
       "game_detail" => "nba-game-detail",
+      "game_finder" => "nba-game-finder",
+      "game_rotation" => "nba-game-rotation",
       "games" => "nba-games",
       "homepage_leaders" => "nba-homepage-leaders",
       "homepage_v2" => "nba-homepage-v2",
@@ -215889,6 +216738,7 @@ module Crawlora
       "hustle_stats" => "nba-hustle-stats",
       "hustle_team" => "nba-hustle-team",
       "league_game_log" => "nba-league-game-log",
+      "league_leaders" => "nba-league-leaders",
       "lineup_shot_chart" => "nba-lineup-shot-chart",
       "lineups" => "nba-lineups",
       "news" => "nba-news",
@@ -218860,7 +219710,7 @@ module Crawlora
     }
   }.freeze
 
-  OPERATION_COUNT = 5451
+  OPERATION_COUNT = 5460
 
   module OperationId
     ABC_NEWS_ABCNEWS_ARTICLE = "abcnews-article"
@@ -221786,20 +222636,28 @@ module Crawlora
     NATIONAL_POST_NATIONALPOST_HEADLINES = "nationalpost-headlines"
     NATIONAL_POST_NATIONALPOST_NEWS = "nationalpost-news"
     NATIONAL_POST_NATIONALPOST_SECTIONS = "nationalpost-sections"
+    NBA_ALL_TIME_LEADERS = "nba-all-time-leaders"
     NBA_BOX_SCORE = "nba-box-score"
     NBA_BOX_SCORE_ADVANCED = "nba-box-score-advanced"
     NBA_BOX_SCORE_DEFENSIVE = "nba-box-score-defensive"
     NBA_BOX_SCORE_FOUR_FACTORS = "nba-box-score-four-factors"
+    NBA_BOX_SCORE_MATCHUPS = "nba-box-score-matchups"
     NBA_BOX_SCORE_MISC = "nba-box-score-misc"
     NBA_BOX_SCORE_PLAYER_TRACK = "nba-box-score-player-track"
     NBA_BOX_SCORE_SCORING = "nba-box-score-scoring"
     NBA_BOX_SCORE_SUMMARY = "nba-box-score-summary"
     NBA_BOX_SCORE_USAGE = "nba-box-score-usage"
     NBA_COMMON_ALL_PLAYERS = "nba-common-all-players"
+    NBA_CUP_STANDINGS = "nba-cup-standings"
     NBA_DRAFT_COMBINE_ANTHRO = "nba-draft-combine-anthro"
+    NBA_DRAFT_COMBINE_DRILLS = "nba-draft-combine-drills"
+    NBA_DRAFT_COMBINE_SPOT_SHOOTING = "nba-draft-combine-spot-shooting"
+    NBA_DRAFT_HISTORY = "nba-draft-history"
     NBA_ENUMS = "nba-enums"
     NBA_FRANCHISE_HISTORY = "nba-franchise-history"
     NBA_GAME_DETAIL = "nba-game-detail"
+    NBA_GAME_FINDER = "nba-game-finder"
+    NBA_GAME_ROTATION = "nba-game-rotation"
     NBA_GAMES = "nba-games"
     NBA_HOMEPAGE_LEADERS = "nba-homepage-leaders"
     NBA_HOMEPAGE_V2 = "nba-homepage-v2"
@@ -221807,6 +222665,7 @@ module Crawlora
     NBA_HUSTLE_STATS = "nba-hustle-stats"
     NBA_HUSTLE_TEAM = "nba-hustle-team"
     NBA_LEAGUE_GAME_LOG = "nba-league-game-log"
+    NBA_LEAGUE_LEADERS = "nba-league-leaders"
     NBA_LINEUP_SHOT_CHART = "nba-lineup-shot-chart"
     NBA_LINEUPS = "nba-lineups"
     NBA_NEWS = "nba-news"
