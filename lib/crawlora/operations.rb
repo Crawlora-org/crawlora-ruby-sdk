@@ -28227,6 +28227,23 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "copart-todays-auctions" => {
+      "id" => "copart-todays-auctions",
+      "method" => "GET",
+      "path" => "/copart/todays-auctions",
+      "pathParams" => [],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "costco-categories" => {
       "id" => "costco-categories",
       "method" => "GET",
@@ -29294,6 +29311,51 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "courtyard-user" => {
+      "id" => "courtyard-user",
+      "method" => "GET",
+      "path" => "/courtyard/user",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "user",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "wallet_type",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "internal",
+            "external",
+            "both"
+          ]
+        },
+        {
+          "name" => "offset",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "limit",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
     "craigslist-areas" => {
       "id" => "craigslist-areas",
       "method" => "GET",
@@ -29490,6 +29552,110 @@ module Crawlora
           "in" => "query",
           "type" => "number",
           "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-new-postings" => {
+      "id" => "craigslist-new-postings",
+      "method" => "GET",
+      "path" => "/craigslist/new-postings",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "area",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "section",
+          "in" => "query",
+          "type" => "string",
+          "required" => true,
+          "enum" => [
+            "bbb",
+            "ccc",
+            "eee",
+            "ggg",
+            "hhh",
+            "jjj",
+            "rrr",
+            "sss"
+          ]
+        },
+        {
+          "name" => "date",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "days_ago",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "limit",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "offset",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
+    "craigslist-new-postings-index" => {
+      "id" => "craigslist-new-postings-index",
+      "method" => "GET",
+      "path" => "/craigslist/new-postings/index",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "days_ago",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "area",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "section",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "bbb",
+            "ccc",
+            "eee",
+            "ggg",
+            "hhh",
+            "jjj",
+            "rrr",
+            "sss"
+          ]
         }
       ],
       "formParams" => [],
@@ -124886,6 +125052,35 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "mtggoldfish-card-decks" => {
+      "id" => "mtggoldfish-card-decks",
+      "method" => "GET",
+      "path" => "/mtggoldfish/card-decks",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "card_id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "formats",
+          "in" => "query",
+          "type" => "string"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "mtggoldfish-deck" => {
       "id" => "mtggoldfish-deck",
       "method" => "GET",
@@ -170815,6 +171010,73 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "snkrdunk-market" => {
+      "id" => "snkrdunk-market",
+      "method" => "GET",
+      "path" => "/snkrdunk/market",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "department",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "sneakers",
+            "streetwear"
+          ]
+        },
+        {
+          "name" => "type",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "hottest",
+            "underRetail",
+            "newDrop",
+            "priceDown",
+            "releaseCalendar",
+            "all"
+          ]
+        },
+        {
+          "name" => "currency",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "USD",
+            "JPY",
+            "SGD",
+            "AUD",
+            "NZD",
+            "HKD",
+            "KRW",
+            "THB",
+            "CAD"
+          ]
+        },
+        {
+          "name" => "country",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
     "snkrdunk-product" => {
       "id" => "snkrdunk-product",
       "method" => "GET",
@@ -215639,7 +215901,8 @@ module Crawlora
       "lot" => "copart-lot",
       "lot_images" => "copart-lot-images",
       "search" => "copart-search",
-      "suggest" => "copart-suggest"
+      "suggest" => "copart-suggest",
+      "todays_auctions" => "copart-todays-auctions"
     },
     "costco" => {
       "categories" => "costco-categories",
@@ -215681,7 +215944,8 @@ module Crawlora
       "price_search" => "courtyard-price-search",
       "price_set" => "courtyard-price-set",
       "price_sets" => "courtyard-price-sets",
-      "recent_pulls" => "courtyard-recent-pulls"
+      "recent_pulls" => "courtyard-recent-pulls",
+      "user" => "courtyard-user"
     },
     "craigslist" => {
       "areas" => "craigslist-areas",
@@ -215690,6 +215954,8 @@ module Crawlora
       "category_filters" => "craigslist-category-filters",
       "likely_categories" => "craigslist-likely-categories",
       "locations" => "craigslist-locations",
+      "new_postings" => "craigslist-new-postings",
+      "new_postings_index" => "craigslist-new-postings-index",
       "posting" => "craigslist-posting",
       "search" => "craigslist-search",
       "suggest" => "craigslist-suggest"
@@ -218333,6 +218599,7 @@ module Crawlora
       "archetype" => "mtggoldfish-archetype",
       "autocomplete" => "mtggoldfish-autocomplete",
       "card" => "mtggoldfish-card",
+      "card_decks" => "mtggoldfish-card-decks",
       "deck" => "mtggoldfish-deck",
       "deck_search" => "mtggoldfish-deck-search",
       "filters" => "mtggoldfish-filters",
@@ -219868,6 +220135,7 @@ module Crawlora
       "brands" => "snkrdunk-brands",
       "categories" => "snkrdunk-categories",
       "filters" => "snkrdunk-filters",
+      "market" => "snkrdunk-market",
       "product" => "snkrdunk-product",
       "product_listings" => "snkrdunk-product-listings",
       "price_chart" => "snkrdunk-price-chart",
@@ -221404,7 +221672,7 @@ module Crawlora
     }
   }.freeze
 
-  OPERATION_COUNT = 5511
+  OPERATION_COUNT = 5517
 
   module OperationId
     ABC_NEWS_ABCNEWS_ARTICLE = "abcnews-article"
@@ -222097,6 +222365,7 @@ module Crawlora
     COPART_LOT_IMAGES = "copart-lot-images"
     COPART_SEARCH = "copart-search"
     COPART_SUGGEST = "copart-suggest"
+    COPART_TODAYS_AUCTIONS = "copart-todays-auctions"
     COSTCO_CATEGORIES = "costco-categories"
     COSTCO_PRODUCT = "costco-product"
     COSTCO_PRODUCT_AVAILABILITY = "costco-product-availability"
@@ -222133,12 +222402,15 @@ module Crawlora
     COURTYARD_RECENT_PULLS = "courtyard-recent-pulls"
     COURTYARD_RECENTLY_LISTED = "courtyard-recently-listed"
     COURTYARD_TRANSACTION = "courtyard-transaction"
+    COURTYARD_USER = "courtyard-user"
     CRAIGSLIST_AREAS = "craigslist-areas"
     CRAIGSLIST_CATEGORIES = "craigslist-categories"
     CRAIGSLIST_CATEGORY_COUNTS = "craigslist-category-counts"
     CRAIGSLIST_CATEGORY_FILTERS = "craigslist-category-filters"
     CRAIGSLIST_LIKELY_CATEGORIES = "craigslist-likely-categories"
     CRAIGSLIST_LOCATIONS = "craigslist-locations"
+    CRAIGSLIST_NEW_POSTINGS = "craigslist-new-postings"
+    CRAIGSLIST_NEW_POSTINGS_INDEX = "craigslist-new-postings-index"
     CRAIGSLIST_POSTING = "craigslist-posting"
     CRAIGSLIST_SEARCH = "craigslist-search"
     CRAIGSLIST_SUGGEST = "craigslist-suggest"
@@ -224328,6 +224600,7 @@ module Crawlora
     MTGGOLDFISH_ARCHETYPE = "mtggoldfish-archetype"
     MTGGOLDFISH_AUTOCOMPLETE = "mtggoldfish-autocomplete"
     MTGGOLDFISH_CARD = "mtggoldfish-card"
+    MTGGOLDFISH_CARD_DECKS = "mtggoldfish-card-decks"
     MTGGOLDFISH_DECK = "mtggoldfish-deck"
     MTGGOLDFISH_DECK_SEARCH = "mtggoldfish-deck-search"
     MTGGOLDFISH_FILTERS = "mtggoldfish-filters"
@@ -225616,6 +225889,7 @@ module Crawlora
     SNKRDUNK_BRANDS = "snkrdunk-brands"
     SNKRDUNK_CATEGORIES = "snkrdunk-categories"
     SNKRDUNK_FILTERS = "snkrdunk-filters"
+    SNKRDUNK_MARKET = "snkrdunk-market"
     SNKRDUNK_PRICE_CHART = "snkrdunk-price-chart"
     SNKRDUNK_PRODUCT = "snkrdunk-product"
     SNKRDUNK_PRODUCT_LISTINGS = "snkrdunk-product-listings"
