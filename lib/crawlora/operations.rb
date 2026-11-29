@@ -16540,6 +16540,26 @@ module Crawlora
           "type" => "boolean"
         },
         {
+          "name" => "has_online_services",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "accept_booksy_pay",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "accept_booksy_gift_cards",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "has_traveling_services",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
           "name" => "business_ids",
           "in" => "query",
           "type" => "string"
@@ -70902,6 +70922,71 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "fresha-landing-pages" => {
+      "id" => "fresha-landing-pages",
+      "method" => "GET",
+      "path" => "/fresha/landing-pages",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "kind",
+          "in" => "query",
+          "type" => "string",
+          "required" => true,
+          "enum" => [
+            "city",
+            "business_type_city",
+            "treatment_type_city",
+            "business_type_country",
+            "global_business_type",
+            "global_treatment_type"
+          ]
+        },
+        {
+          "name" => "country",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "city",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "business_type",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "treatment_type",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "limit",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "offset",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
     "fresha-landing-venues" => {
       "id" => "fresha-landing-venues",
       "method" => "GET",
@@ -70911,8 +70996,7 @@ module Crawlora
         {
           "name" => "city",
           "in" => "query",
-          "type" => "string",
-          "required" => true
+          "type" => "string"
         },
         {
           "name" => "business_type",
@@ -70921,6 +71005,16 @@ module Crawlora
         },
         {
           "name" => "treatment_type",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "district",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "country",
           "in" => "query",
           "type" => "string"
         }
@@ -88979,6 +89073,103 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "hltv-events-archive" => {
+      "id" => "hltv-events-archive",
+      "method" => "GET",
+      "path" => "/hltv/events-archive",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "start_date",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "end_date",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "event_type",
+          "in" => "query",
+          "collectionFormat" => "multi",
+          "type" => "array",
+          "enum" => [
+            "MAJOR",
+            "INTLLAN",
+            "REGIONALLAN",
+            "LOCALLAN",
+            "ONLINE",
+            "OTHER"
+          ]
+        },
+        {
+          "name" => "game_type",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "CS16"
+          ]
+        },
+        {
+          "name" => "valve_ranked",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "RANKED",
+            "UNRANKED"
+          ]
+        },
+        {
+          "name" => "prize_min",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "prize_max",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "team",
+          "in" => "query",
+          "collectionFormat" => "multi",
+          "type" => "array"
+        },
+        {
+          "name" => "require_all_teams",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "player",
+          "in" => "query",
+          "collectionFormat" => "multi",
+          "type" => "array"
+        },
+        {
+          "name" => "require_all_players",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "offset",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
     "hltv-match" => {
       "id" => "hltv-match",
       "method" => "GET",
@@ -89148,6 +89339,45 @@ module Crawlora
           "name" => "team",
           "in" => "query",
           "type" => "integer"
+        },
+        {
+          "name" => "player",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "opponent",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "best_of",
+          "in" => "query",
+          "type" => "integer",
+          "enum" => [
+            "1",
+            "3",
+            "5"
+          ]
+        },
+        {
+          "name" => "playoff_match_type",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "GRAND_FINAL",
+            "PLAYOFFS",
+            "PRE_PLAYOFF"
+          ]
+        },
+        {
+          "name" => "valve_ranked",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "RANKED",
+            "UNRANKED"
+          ]
         },
         {
           "name" => "map",
@@ -102453,6 +102683,44 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "levelsfyi-community-comments" => {
+      "id" => "levelsfyi-community-comments",
+      "method" => "GET",
+      "path" => "/levelsfyi/community-comments",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "thread_id",
+          "in" => "query",
+          "type" => "integer",
+          "required" => true
+        },
+        {
+          "name" => "order",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "DESC",
+            "ASC"
+          ]
+        },
+        {
+          "name" => "limit",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "levelsfyi-community-feed" => {
       "id" => "levelsfyi-community-feed",
       "method" => "GET",
@@ -102466,7 +102734,9 @@ module Crawlora
           "required" => true,
           "enum" => [
             "trending",
-            "new"
+            "new",
+            "relevance",
+            "topOfLastMonth"
           ]
         },
         {
@@ -102483,6 +102753,12 @@ module Crawlora
           "name" => "limit",
           "in" => "query",
           "type" => "integer"
+        },
+        {
+          "name" => "skip_thread_ids",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array"
         }
       ],
       "formParams" => [],
@@ -102736,6 +103012,35 @@ module Crawlora
       "security" => [
         "ApiKeyAuth"
       ]
+    },
+    "levelsfyi-news-stories" => {
+      "id" => "levelsfyi-news-stories",
+      "method" => "GET",
+      "path" => "/levelsfyi/news-stories",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "limit",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "offset",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
     },
     "levelsfyi-salaries" => {
       "id" => "levelsfyi-salaries",
@@ -109912,6 +110217,73 @@ module Crawlora
           "name" => "longitude",
           "in" => "query",
           "type" => "number"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-user" => {
+      "id" => "luma-user",
+      "method" => "GET",
+      "path" => "/luma/user",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "user",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-user-events" => {
+      "id" => "luma-user-events",
+      "method" => "GET",
+      "path" => "/luma/user-events",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "user",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "period",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "future",
+            "past"
+          ]
+        },
+        {
+          "name" => "pagination_limit",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "pagination_cursor",
+          "in" => "query",
+          "type" => "string"
         }
       ],
       "formParams" => [],
@@ -126252,6 +126624,25 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "motogp-team" => {
+      "id" => "motogp-team",
+      "method" => "GET",
+      "path" => "/motogp/teams/{id}",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "motogp-world-standings" => {
       "id" => "motogp-world-standings",
       "method" => "GET",
@@ -126265,7 +126656,8 @@ module Crawlora
           "required" => true,
           "enum" => [
             "team",
-            "constructor"
+            "constructor",
+            "rider"
           ]
         },
         {
@@ -127285,6 +127677,26 @@ module Crawlora
       "method" => "GET",
       "path" => "/nascar/standings/drivers/{series}",
       "pathParams" => [
+        "series"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-final-driver-standings" => {
+      "id" => "nascar-final-driver-standings",
+      "method" => "GET",
+      "path" => "/nascar/standings/final-drivers/{season}/{series}",
+      "pathParams" => [
+        "season",
         "series"
       ],
       "queryParams" => [],
@@ -129132,7 +129544,13 @@ module Crawlora
           "type" => "string",
           "enum" => [
             "Points",
-            "Rebounds"
+            "Rebounds",
+            "Assists",
+            "Defense",
+            "Clutch",
+            "Efficiency",
+            "Fast Break",
+            "Scoring Breakdown"
           ]
         },
         {
@@ -129140,20 +129558,27 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "Team"
+            "Team",
+            "Player"
           ]
         },
         {
           "name" => "player_scope",
           "in" => "query",
-          "type" => "string"
+          "type" => "string",
+          "enum" => [
+            "All Players",
+            "Rookies"
+          ]
         },
         {
           "name" => "game_scope",
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "Season"
+            "Season",
+            "Last 10",
+            "Yesterday"
           ]
         }
       ],
@@ -129202,20 +129627,27 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "Season"
+            "Season",
+            "Last 10",
+            "Yesterday"
           ]
         },
         {
           "name" => "player_scope",
           "in" => "query",
-          "type" => "string"
+          "type" => "string",
+          "enum" => [
+            "All Players",
+            "Rookies"
+          ]
         },
         {
           "name" => "player_or_team",
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "Player"
+            "Player",
+            "Team"
           ]
         },
         {
@@ -129223,7 +129655,9 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "Traditional"
+            "Traditional",
+            "Advanced",
+            "Tracking"
           ]
         }
       ],
@@ -129657,6 +130091,9 @@ module Crawlora
           "in" => "query",
           "type" => "integer",
           "enum" => [
+            "2",
+            "3",
+            "4",
             "5"
           ]
         }
@@ -129966,7 +130403,13 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "Last 5 Minutes"
+            "Last 5 Minutes",
+            "Last 4 Minutes",
+            "Last 3 Minutes",
+            "Last 2 Minutes",
+            "Last 1 Minute",
+            "Last 30 Seconds",
+            "Last 10 Seconds"
           ]
         },
         {
@@ -129974,16 +130417,15 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "Ahead or Behind"
+            "Ahead or Behind",
+            "Behind or Tied",
+            "Ahead or Tied"
           ]
         },
         {
           "name" => "point_diff",
           "in" => "query",
-          "type" => "integer",
-          "enum" => [
-            "5"
-          ]
+          "type" => "integer"
         }
       ],
       "formParams" => [],
@@ -130714,7 +131156,9 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "00"
+            "00",
+            "20",
+            "10"
           ]
         },
         {
@@ -130730,7 +131174,9 @@ module Crawlora
             "Regular Season",
             "Playoffs",
             "Pre Season",
-            "All Star"
+            "All Star",
+            "PlayIn",
+            "IST"
           ]
         },
         {
@@ -130743,7 +131189,7 @@ module Crawlora
             "Misc",
             "Scoring",
             "Defense",
-            "Opponent"
+            "Usage"
           ]
         },
         {
@@ -130755,9 +131201,216 @@ module Crawlora
             "Totals",
             "Per36",
             "Per48",
+            "Per40",
+            "PerMinute",
             "Per100Possessions",
+            "Per100Plays",
             "MinutesPer",
             "PerPossession"
+          ]
+        },
+        {
+          "name" => "location",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Home",
+            "Road"
+          ]
+        },
+        {
+          "name" => "outcome",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "W",
+            "L"
+          ]
+        },
+        {
+          "name" => "season_segment",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Pre All-Star",
+            "Post All-Star"
+          ]
+        },
+        {
+          "name" => "game_segment",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "First Half",
+            "Second Half",
+            "Overtime"
+          ]
+        },
+        {
+          "name" => "last_n_games",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "month",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "period",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "date_from",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "date_to",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "conference",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name" => "vs_conference",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name" => "division",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name" => "vs_division",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name" => "team_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "opponent_team_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "player_position",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "G",
+            "F",
+            "C"
+          ]
+        },
+        {
+          "name" => "starter_bench",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Starters",
+            "Bench"
+          ]
+        },
+        {
+          "name" => "player_experience",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Rookie",
+            "Sophomore",
+            "Veteran"
+          ]
+        },
+        {
+          "name" => "plus_minus",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name" => "pace_adjust",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name" => "shot_clock_range",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "24-22",
+            "22-18 Very Early",
+            "18-15 Early",
+            "15-7 Average",
+            "7-4 Late",
+            "4-0 Very Late",
+            "ShotClock Off"
+          ]
+        },
+        {
+          "name" => "college",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "country",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "draft_year",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "draft_pick",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "1st Round",
+            "2nd Round",
+            "1st Pick",
+            "Lottery Pick",
+            "Undrafted"
           ]
         }
       ],
@@ -130978,7 +131631,11 @@ module Crawlora
           "type" => "string",
           "enum" => [
             "Overall",
-            "3 Pointers"
+            "3 Pointers",
+            "2 Pointers",
+            "Less Than 6Ft",
+            "Less Than 10Ft",
+            "Greater Than 15Ft"
           ]
         }
       ],
@@ -131035,7 +131692,27 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "SpeedDistance"
+            "SpeedDistance",
+            "Drives",
+            "Defense",
+            "CatchShoot",
+            "Passing",
+            "Possessions",
+            "PullUpShot",
+            "Rebounding",
+            "Efficiency",
+            "ElbowTouch",
+            "PostTouch",
+            "PaintTouch"
+          ]
+        },
+        {
+          "name" => "player_or_team",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Player",
+            "Team"
           ]
         }
       ],
@@ -131133,7 +131810,17 @@ module Crawlora
           "type" => "string",
           "enum" => [
             "FGA",
-            "FG_PCT"
+            "FGM",
+            "FG3A",
+            "FG3M",
+            "FG_PCT",
+            "FG3_PCT",
+            "EFG_PCT",
+            "TS_PCT",
+            "PTS",
+            "PTS_FB",
+            "PTS_OFF_TOV",
+            "PTS_2ND_CHANCE"
           ]
         }
       ],
@@ -131226,7 +131913,16 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "Isolation"
+            "Cut",
+            "Handoff",
+            "Isolation",
+            "Misc",
+            "OffScreen",
+            "Postup",
+            "PRBallHandler",
+            "PRRollMan",
+            "Spotup",
+            "Transition"
           ]
         },
         {
@@ -131242,7 +131938,8 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "T"
+            "T",
+            "P"
           ]
         },
         {
@@ -131250,7 +131947,8 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "offensive"
+            "offensive",
+            "defensive"
           ]
         }
       ],
@@ -132076,7 +132774,12 @@ module Crawlora
         {
           "name" => "distance_range",
           "in" => "query",
-          "type" => "string"
+          "type" => "string",
+          "enum" => [
+            "By Zone",
+            "5ft Range",
+            "8ft Range"
+          ]
         }
       ],
       "formParams" => [],
@@ -132103,7 +132806,9 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "00"
+            "00",
+            "20",
+            "10"
           ]
         },
         {
@@ -132119,7 +132824,9 @@ module Crawlora
             "Regular Season",
             "Playoffs",
             "Pre Season",
-            "All Star"
+            "All Star",
+            "PlayIn",
+            "IST"
           ]
         },
         {
@@ -132132,7 +132839,8 @@ module Crawlora
             "Misc",
             "Scoring",
             "Defense",
-            "Opponent"
+            "Opponent",
+            "Four Factors"
           ]
         },
         {
@@ -132144,9 +132852,189 @@ module Crawlora
             "Totals",
             "Per36",
             "Per48",
+            "Per40",
+            "PerMinute",
             "Per100Possessions",
+            "Per100Plays",
             "MinutesPer",
             "PerPossession"
+          ]
+        },
+        {
+          "name" => "location",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Home",
+            "Road"
+          ]
+        },
+        {
+          "name" => "outcome",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "W",
+            "L"
+          ]
+        },
+        {
+          "name" => "season_segment",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Pre All-Star",
+            "Post All-Star"
+          ]
+        },
+        {
+          "name" => "game_segment",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "First Half",
+            "Second Half",
+            "Overtime"
+          ]
+        },
+        {
+          "name" => "last_n_games",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "month",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "period",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "date_from",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "date_to",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "conference",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name" => "vs_conference",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name" => "division",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name" => "vs_division",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name" => "team_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "opponent_team_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "player_position",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "G",
+            "F",
+            "C"
+          ]
+        },
+        {
+          "name" => "starter_bench",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Starters",
+            "Bench"
+          ]
+        },
+        {
+          "name" => "player_experience",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Rookie",
+            "Sophomore",
+            "Veteran"
+          ]
+        },
+        {
+          "name" => "plus_minus",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name" => "pace_adjust",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name" => "shot_clock_range",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "24-22",
+            "22-18 Very Early",
+            "18-15 Early",
+            "15-7 Average",
+            "7-4 Late",
+            "4-0 Very Late",
+            "ShotClock Off"
           ]
         }
       ],
@@ -132176,11 +133064,27 @@ module Crawlora
           "required" => true,
           "enum" => [
             "PTS",
+            "FGM",
+            "FGA",
+            "FG_PCT",
+            "FG3M",
+            "FG3A",
+            "FG3_PCT",
+            "FTM",
+            "FTA",
+            "FT_PCT",
+            "OREB",
+            "DREB",
             "REB",
             "AST",
-            "BLK",
             "STL",
-            "TOV"
+            "BLK",
+            "TOV",
+            "PF",
+            "EFF",
+            "AST_TOV",
+            "STL_TOV",
+            "MIN"
           ]
         },
         {
@@ -132204,7 +133108,7 @@ module Crawlora
             "Regular Season",
             "Playoffs",
             "Pre Season",
-            "All Star"
+            "PlayIn"
           ]
         },
         {
@@ -132214,11 +133118,7 @@ module Crawlora
           "enum" => [
             "PerGame",
             "Totals",
-            "Per36",
-            "Per48",
-            "Per100Possessions",
-            "MinutesPer",
-            "PerPossession"
+            "Per48"
           ]
         },
         {
@@ -132226,7 +133126,9 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "enum" => [
-            "S"
+            "S",
+            "Rookies",
+            "RS"
           ]
         }
       ],
@@ -134615,6 +135517,113 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "nhl-club-schedule" => {
+      "id" => "nhl-club-schedule",
+      "method" => "GET",
+      "path" => "/nhl/club-schedule",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "team",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "season",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "month",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "week",
+          "in" => "query",
+          "type" => "string"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-club-stats" => {
+      "id" => "nhl-club-stats",
+      "method" => "GET",
+      "path" => "/nhl/club-stats",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "team",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "season",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "game_type",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-club-stats-seasons" => {
+      "id" => "nhl-club-stats-seasons",
+      "method" => "GET",
+      "path" => "/nhl/club-stats/seasons",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "team",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "nhl-countries" => {
       "id" => "nhl-countries",
       "method" => "GET",
@@ -134725,6 +135734,18 @@ module Crawlora
             "2",
             "3"
           ]
+        },
+        {
+          "name" => "section",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "detail",
+            "comparison",
+            "5v5",
+            "shot-location",
+            "save-percentage"
+          ]
         }
       ],
       "formParams" => [],
@@ -134765,6 +135786,20 @@ module Crawlora
             "2",
             "3"
           ]
+        },
+        {
+          "name" => "section",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "detail",
+            "comparison",
+            "shot-speed",
+            "skating-speed",
+            "skating-distance",
+            "zone-time",
+            "shot-location"
+          ]
         }
       ],
       "formParams" => [],
@@ -134804,6 +135839,20 @@ module Crawlora
           "enum" => [
             "2",
             "3"
+          ]
+        },
+        {
+          "name" => "section",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "detail",
+            "comparison",
+            "zone-time",
+            "shot-speed",
+            "skating-speed",
+            "skating-distance",
+            "shot-location"
           ]
         }
       ],
@@ -134928,6 +135977,32 @@ module Crawlora
       "id" => "nhl-gamecenter-shifts",
       "method" => "GET",
       "path" => "/nhl/gamecenter/shifts",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "game_id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-gamecenter-story" => {
+      "id" => "nhl-gamecenter-story",
+      "method" => "GET",
+      "path" => "/nhl/gamecenter/story",
       "pathParams" => [],
       "queryParams" => [
         {
@@ -135123,6 +136198,46 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "nhl-players-search" => {
+      "id" => "nhl-players-search",
+      "method" => "GET",
+      "path" => "/nhl/players/search",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "q",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "limit",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "active",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "nhl-playoff-bracket" => {
       "id" => "nhl-playoff-bracket",
       "method" => "GET",
@@ -135131,6 +136246,32 @@ module Crawlora
       "queryParams" => [
         {
           "name" => "year",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-prospects" => {
+      "id" => "nhl-prospects",
+      "method" => "GET",
+      "path" => "/nhl/prospects",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "team",
           "in" => "query",
           "type" => "string",
           "required" => true
@@ -135287,6 +136428,25 @@ module Crawlora
           "type" => "string"
         }
       ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-standings-seasons" => {
+      "id" => "nhl-standings-seasons",
+      "method" => "GET",
+      "path" => "/nhl/standings/seasons",
+      "pathParams" => [],
+      "queryParams" => [],
       "formParams" => [],
       "bodyParam" => nil,
       "bodyRequired" => false,
@@ -145589,6 +146749,35 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "pgatour-hole-by-hole" => {
+      "id" => "pgatour-hole-by-hole",
+      "method" => "GET",
+      "path" => "/pgatour/hole-by-hole",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "tournament_id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "round",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "pgatour-leaderboard" => {
       "id" => "pgatour-leaderboard",
       "method" => "GET",
@@ -145767,6 +146956,76 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "pgatour-priority-rankings" => {
+      "id" => "pgatour-priority-rankings",
+      "method" => "GET",
+      "path" => "/pgatour/priority-rankings",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "tour",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ]
+        },
+        {
+          "name" => "year",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-records" => {
+      "id" => "pgatour-records",
+      "method" => "GET",
+      "path" => "/pgatour/records",
+      "pathParams" => [],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-record-stat" => {
+      "id" => "pgatour-record-stat",
+      "method" => "GET",
+      "path" => "/pgatour/records/{record_id}",
+      "pathParams" => [
+        "record_id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "pgatour-schedule" => {
       "id" => "pgatour-schedule",
       "method" => "GET",
@@ -145926,6 +147185,23 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "pgatour-signature-standings" => {
+      "id" => "pgatour-signature-standings",
+      "method" => "GET",
+      "path" => "/pgatour/signature-standings",
+      "pathParams" => [],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "pgatour-stats" => {
       "id" => "pgatour-stats",
       "method" => "GET",
@@ -146028,6 +147304,30 @@ module Crawlora
           "name" => "year",
           "in" => "query",
           "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-tournament-leaderboard" => {
+      "id" => "pgatour-tournament-leaderboard",
+      "method" => "GET",
+      "path" => "/pgatour/tournament-leaderboard",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "tournament_id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
         }
       ],
       "formParams" => [],
@@ -178726,6 +180026,137 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "speedrun-derived-games" => {
+      "id" => "speedrun-derived-games",
+      "method" => "GET",
+      "path" => "/speedrun/games/{id}/derived-games",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [
+        {
+          "name" => "name",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "abbreviation",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "released",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "platform",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "region",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "gametype",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "genre",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "engine",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "developer",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "publisher",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "orderby",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "name.int",
+            "name.jap",
+            "abbreviation",
+            "released",
+            "created",
+            "similarity"
+          ]
+        },
+        {
+          "name" => "direction",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name" => "_bulk",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "romhack",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "embed",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "categories",
+            "levels",
+            "variables",
+            "platforms",
+            "regions",
+            "gametypes",
+            "genres",
+            "engines",
+            "developers",
+            "publishers"
+          ]
+        },
+        {
+          "name" => "max",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "offset",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
     "speedrun-levels" => {
       "id" => "speedrun-levels",
       "method" => "GET",
@@ -208441,6 +209872,48 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "wta-match-point-by-point" => {
+      "id" => "wta-match-point-by-point",
+      "method" => "GET",
+      "path" => "/wta/tournaments/{group_id}/{year}/matches/{match_id}/point-by-point",
+      "pathParams" => [
+        "group_id",
+        "year",
+        "match_id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-match-stats" => {
+      "id" => "wta-match-stats",
+      "method" => "GET",
+      "path" => "/wta/tournaments/{group_id}/{year}/matches/{match_id}/stats",
+      "pathParams" => [
+        "group_id",
+        "year",
+        "match_id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "wta-tournament-order-of-play" => {
       "id" => "wta-tournament-order-of-play",
       "method" => "GET",
@@ -218527,6 +220000,7 @@ module Crawlora
       "freemalaysiatoday_sections" => "freemalaysiatoday-sections"
     },
     "fresha" => {
+      "landing_pages" => "fresha-landing-pages",
       "landing_venues" => "fresha-landing-venues",
       "search_count" => "fresha-search-count",
       "search_venues" => "fresha-search-venues",
@@ -219051,6 +220525,7 @@ module Crawlora
       "coach" => "hltv-coach",
       "event" => "hltv-event",
       "events" => "hltv-events",
+      "events_archive" => "hltv-events-archive",
       "match" => "hltv-match",
       "matches" => "hltv-matches",
       "news" => "hltv-news",
@@ -219552,6 +221027,7 @@ module Crawlora
     "levels_fyi" => {
       "levelsfyi_cities" => "levelsfyi-cities",
       "levelsfyi_communities" => "levelsfyi-communities",
+      "levelsfyi_community_comments" => "levelsfyi-community-comments",
       "levelsfyi_community_feed" => "levelsfyi-community-feed",
       "levelsfyi_community_thread" => "levelsfyi-community-thread",
       "levelsfyi_companies_by_level" => "levelsfyi-companies-by-level",
@@ -219564,6 +221040,7 @@ module Crawlora
       "levelsfyi_job_families" => "levelsfyi-job-families",
       "levelsfyi_job_titles" => "levelsfyi-job-titles",
       "levelsfyi_locations" => "levelsfyi-locations",
+      "levelsfyi_news_stories" => "levelsfyi-news-stories",
       "levelsfyi_salaries" => "levelsfyi-salaries",
       "levelsfyi_sitemap" => "levelsfyi-sitemap",
       "levelsfyi_top_companies" => "levelsfyi-top-companies"
@@ -219752,7 +221229,9 @@ module Crawlora
       "place" => "luma-place",
       "place_calendars" => "luma-place-calendars",
       "place_events" => "luma-place-events",
-      "places" => "luma-places"
+      "places" => "luma-places",
+      "user" => "luma-user",
+      "user_events" => "luma-user-events"
     },
     "mac_rumors" => {
       "macrumors_article" => "macrumors-article",
@@ -220088,6 +221567,7 @@ module Crawlora
       "motogp_standings_files" => "motogp-standings-files",
       "motogp_starting_grid" => "motogp-starting-grid",
       "motogp_teams" => "motogp-teams",
+      "motogp_team" => "motogp-team",
       "motogp_world_standings" => "motogp-world-standings"
     },
     "mtggoldfish" => {
@@ -220124,6 +221604,7 @@ module Crawlora
       "schedule" => "nascar-schedule",
       "series" => "nascar-series",
       "driver_standings" => "nascar-driver-standings",
+      "final_driver_standings" => "nascar-final-driver-standings",
       "manufacturer_standings" => "nascar-manufacturer-standings",
       "owner_standings" => "nascar-owner-standings",
       "tracks" => "nascar-tracks",
@@ -220325,6 +221806,9 @@ module Crawlora
       "suggest" => "nfhs-suggest"
     },
     "nhl" => {
+      "club_schedule" => "nhl-club-schedule",
+      "club_stats" => "nhl-club-stats",
+      "club_stats_seasons" => "nhl-club-stats-seasons",
       "countries" => "nhl-countries",
       "draft_picks" => "nhl-draft-picks",
       "draft_rankings" => "nhl-draft-rankings",
@@ -220336,17 +221820,21 @@ module Crawlora
       "gamecenter_play_by_play" => "nhl-gamecenter-play-by-play",
       "gamecenter_right_rail" => "nhl-gamecenter-right-rail",
       "gamecenter_shifts" => "nhl-gamecenter-shifts",
+      "gamecenter_story" => "nhl-gamecenter-story",
       "leaders_goalies" => "nhl-leaders-goalies",
       "leaders_skaters" => "nhl-leaders-skaters",
       "player" => "nhl-player",
       "player_game_log" => "nhl-player-game-log",
+      "players_search" => "nhl-players-search",
       "playoff_bracket" => "nhl-playoff-bracket",
+      "prospects" => "nhl-prospects",
       "roster" => "nhl-roster",
       "roster_seasons" => "nhl-roster-seasons",
       "schedule" => "nhl-schedule",
       "scores" => "nhl-scores",
       "seasons" => "nhl-seasons",
       "standings" => "nhl-standings",
+      "standings_seasons" => "nhl-standings-seasons",
       "stats" => "nhl-stats",
       "stats_config" => "nhl-stats-config",
       "teams" => "nhl-teams"
@@ -220699,20 +222187,26 @@ module Crawlora
       "pgatour_cups" => "pgatour-cups",
       "pgatour_cup_standings" => "pgatour-cup-standings",
       "pgatour_cup_options" => "pgatour-cup-options",
+      "pgatour_hole_by_hole" => "pgatour-hole-by-hole",
       "pgatour_leaderboard" => "pgatour-leaderboard",
       "pgatour_players" => "pgatour-players",
       "pgatour_player" => "pgatour-player",
       "pgatour_player_career" => "pgatour-player-career",
       "pgatour_player_results" => "pgatour-player-results",
       "pgatour_player_stats" => "pgatour-player-stats",
+      "pgatour_priority_rankings" => "pgatour-priority-rankings",
+      "pgatour_records" => "pgatour-records",
+      "pgatour_record_stat" => "pgatour-record-stat",
       "pgatour_schedule" => "pgatour-schedule",
       "pgatour_schedule_seasons" => "pgatour-schedule-seasons",
       "pgatour_scorecard" => "pgatour-scorecard",
       "pgatour_scorecard_stats" => "pgatour-scorecard-stats",
       "pgatour_shot_details" => "pgatour-shot-details",
+      "pgatour_signature_standings" => "pgatour-signature-standings",
       "pgatour_stats" => "pgatour-stats",
       "pgatour_stat_detail" => "pgatour-stat-detail",
       "pgatour_stat_options" => "pgatour-stat-options",
+      "pgatour_tournament_leaderboard" => "pgatour-tournament-leaderboard",
       "pgatour_tournament_links" => "pgatour-tournament-links",
       "pgatour_tournament_broadcast" => "pgatour-tournament-broadcast",
       "pgatour_tournament_course_stats" => "pgatour-tournament-course-stats",
@@ -221823,6 +223317,7 @@ module Crawlora
       "speedrun_games" => "speedrun-games",
       "speedrun_game_detail" => "speedrun-game-detail",
       "speedrun_categories" => "speedrun-categories",
+      "speedrun_derived_games" => "speedrun-derived-games",
       "speedrun_levels" => "speedrun-levels",
       "speedrun_records" => "speedrun-records",
       "speedrun_game_summary" => "speedrun-game-summary",
@@ -222880,6 +224375,8 @@ module Crawlora
       "tournament" => "wta-tournament",
       "tournament_draws" => "wta-tournament-draws",
       "tournament_matches" => "wta-tournament-matches",
+      "match_point_by_point" => "wta-match-point-by-point",
+      "match_stats" => "wta-match-stats",
       "tournament_order_of_play" => "wta-tournament-order-of-play",
       "tournament_players" => "wta-tournament-players",
       "tournament_standings" => "wta-tournament-standings"
@@ -223170,7 +224667,7 @@ module Crawlora
     }
   }.freeze
 
-  OPERATION_COUNT = 5548
+  OPERATION_COUNT = 5572
 
   module OperationId
     ABC_NEWS_ABCNEWS_ARTICLE = "abcnews-article"
@@ -224842,6 +226339,7 @@ module Crawlora
     FRANCE24_FRANCE24_SECTIONS = "france24-sections"
     FREE_MALAYSIA_TODAY_FREEMALAYSIATODAY_NEWS = "freemalaysiatoday-news"
     FREE_MALAYSIA_TODAY_FREEMALAYSIATODAY_SECTIONS = "freemalaysiatoday-sections"
+    FRESHA_LANDING_PAGES = "fresha-landing-pages"
     FRESHA_LANDING_VENUES = "fresha-landing-venues"
     FRESHA_SEARCH_COUNT = "fresha-search-count"
     FRESHA_SEARCH_VENUES = "fresha-search-venues"
@@ -225282,6 +226780,7 @@ module Crawlora
     HLTV_COACH = "hltv-coach"
     HLTV_EVENT = "hltv-event"
     HLTV_EVENTS = "hltv-events"
+    HLTV_EVENTS_ARCHIVE = "hltv-events-archive"
     HLTV_MATCH = "hltv-match"
     HLTV_MATCHES = "hltv-matches"
     HLTV_NEWS = "hltv-news"
@@ -225657,6 +227156,7 @@ module Crawlora
     LETTERBOXD_SEARCH = "letterboxd-search"
     LEVELS_FYI_LEVELSFYI_CITIES = "levelsfyi-cities"
     LEVELS_FYI_LEVELSFYI_COMMUNITIES = "levelsfyi-communities"
+    LEVELS_FYI_LEVELSFYI_COMMUNITY_COMMENTS = "levelsfyi-community-comments"
     LEVELS_FYI_LEVELSFYI_COMMUNITY_FEED = "levelsfyi-community-feed"
     LEVELS_FYI_LEVELSFYI_COMMUNITY_THREAD = "levelsfyi-community-thread"
     LEVELS_FYI_LEVELSFYI_COMPANIES_BY_LEVEL = "levelsfyi-companies-by-level"
@@ -225669,6 +227169,7 @@ module Crawlora
     LEVELS_FYI_LEVELSFYI_JOB_FAMILIES = "levelsfyi-job-families"
     LEVELS_FYI_LEVELSFYI_JOB_TITLES = "levelsfyi-job-titles"
     LEVELS_FYI_LEVELSFYI_LOCATIONS = "levelsfyi-locations"
+    LEVELS_FYI_LEVELSFYI_NEWS_STORIES = "levelsfyi-news-stories"
     LEVELS_FYI_LEVELSFYI_SALARIES = "levelsfyi-salaries"
     LEVELS_FYI_LEVELSFYI_SITEMAP = "levelsfyi-sitemap"
     LEVELS_FYI_LEVELSFYI_TOP_COMPANIES = "levelsfyi-top-companies"
@@ -225835,6 +227336,8 @@ module Crawlora
     LUMA_PLACE_CALENDARS = "luma-place-calendars"
     LUMA_PLACE_EVENTS = "luma-place-events"
     LUMA_PLACES = "luma-places"
+    LUMA_USER = "luma-user"
+    LUMA_USER_EVENTS = "luma-user-events"
     MAC_RUMORS_MACRUMORS_ARTICLE = "macrumors-article"
     MAC_RUMORS_MACRUMORS_AUTHOR = "macrumors-author"
     MAC_RUMORS_MACRUMORS_HEADLINES = "macrumors-headlines"
@@ -226121,6 +227624,7 @@ module Crawlora
     MOTO_GP_MOTOGP_STANDINGS = "motogp-standings"
     MOTO_GP_MOTOGP_STANDINGS_FILES = "motogp-standings-files"
     MOTO_GP_MOTOGP_STARTING_GRID = "motogp-starting-grid"
+    MOTO_GP_MOTOGP_TEAM = "motogp-team"
     MOTO_GP_MOTOGP_TEAMS = "motogp-teams"
     MOTO_GP_MOTOGP_WORLD_STANDINGS = "motogp-world-standings"
     MTGGOLDFISH_ARCHETYPE = "mtggoldfish-archetype"
@@ -226142,6 +227646,7 @@ module Crawlora
     MTGGOLDFISH_TOURNAMENT = "mtggoldfish-tournament"
     MTGGOLDFISH_TOURNAMENTS = "mtggoldfish-tournaments"
     NASCAR_DRIVER_STANDINGS = "nascar-driver-standings"
+    NASCAR_FINAL_DRIVER_STANDINGS = "nascar-final-driver-standings"
     NASCAR_LAP_AVERAGES = "nascar-lap-averages"
     NASCAR_LAP_NOTES = "nascar-lap-notes"
     NASCAR_LAP_TIMES = "nascar-lap-times"
@@ -226335,6 +227840,9 @@ module Crawlora
     NFHS_SPORTS = "nfhs-sports"
     NFHS_STATES = "nfhs-states"
     NFHS_SUGGEST = "nfhs-suggest"
+    NHL_CLUB_SCHEDULE = "nhl-club-schedule"
+    NHL_CLUB_STATS = "nhl-club-stats"
+    NHL_CLUB_STATS_SEASONS = "nhl-club-stats-seasons"
     NHL_COUNTRIES = "nhl-countries"
     NHL_DRAFT_PICKS = "nhl-draft-picks"
     NHL_DRAFT_RANKINGS = "nhl-draft-rankings"
@@ -226346,17 +227854,21 @@ module Crawlora
     NHL_GAMECENTER_PLAY_BY_PLAY = "nhl-gamecenter-play-by-play"
     NHL_GAMECENTER_RIGHT_RAIL = "nhl-gamecenter-right-rail"
     NHL_GAMECENTER_SHIFTS = "nhl-gamecenter-shifts"
+    NHL_GAMECENTER_STORY = "nhl-gamecenter-story"
     NHL_LEADERS_GOALIES = "nhl-leaders-goalies"
     NHL_LEADERS_SKATERS = "nhl-leaders-skaters"
     NHL_PLAYER = "nhl-player"
     NHL_PLAYER_GAME_LOG = "nhl-player-game-log"
+    NHL_PLAYERS_SEARCH = "nhl-players-search"
     NHL_PLAYOFF_BRACKET = "nhl-playoff-bracket"
+    NHL_PROSPECTS = "nhl-prospects"
     NHL_ROSTER = "nhl-roster"
     NHL_ROSTER_SEASONS = "nhl-roster-seasons"
     NHL_SCHEDULE = "nhl-schedule"
     NHL_SCORES = "nhl-scores"
     NHL_SEASONS = "nhl-seasons"
     NHL_STANDINGS = "nhl-standings"
+    NHL_STANDINGS_SEASONS = "nhl-standings-seasons"
     NHL_STATS = "nhl-stats"
     NHL_STATS_CONFIG = "nhl-stats-config"
     NHL_TEAMS = "nhl-teams"
@@ -226625,23 +228137,29 @@ module Crawlora
     PGA_TOUR_PGATOUR_CUP_OPTIONS = "pgatour-cup-options"
     PGA_TOUR_PGATOUR_CUP_STANDINGS = "pgatour-cup-standings"
     PGA_TOUR_PGATOUR_CUPS = "pgatour-cups"
+    PGA_TOUR_PGATOUR_HOLE_BY_HOLE = "pgatour-hole-by-hole"
     PGA_TOUR_PGATOUR_LEADERBOARD = "pgatour-leaderboard"
     PGA_TOUR_PGATOUR_PLAYER = "pgatour-player"
     PGA_TOUR_PGATOUR_PLAYER_CAREER = "pgatour-player-career"
     PGA_TOUR_PGATOUR_PLAYER_RESULTS = "pgatour-player-results"
     PGA_TOUR_PGATOUR_PLAYER_STATS = "pgatour-player-stats"
     PGA_TOUR_PGATOUR_PLAYERS = "pgatour-players"
+    PGA_TOUR_PGATOUR_PRIORITY_RANKINGS = "pgatour-priority-rankings"
+    PGA_TOUR_PGATOUR_RECORD_STAT = "pgatour-record-stat"
+    PGA_TOUR_PGATOUR_RECORDS = "pgatour-records"
     PGA_TOUR_PGATOUR_SCHEDULE = "pgatour-schedule"
     PGA_TOUR_PGATOUR_SCHEDULE_SEASONS = "pgatour-schedule-seasons"
     PGA_TOUR_PGATOUR_SCORECARD = "pgatour-scorecard"
     PGA_TOUR_PGATOUR_SCORECARD_STATS = "pgatour-scorecard-stats"
     PGA_TOUR_PGATOUR_SHOT_DETAILS = "pgatour-shot-details"
+    PGA_TOUR_PGATOUR_SIGNATURE_STANDINGS = "pgatour-signature-standings"
     PGA_TOUR_PGATOUR_STAT_DETAIL = "pgatour-stat-detail"
     PGA_TOUR_PGATOUR_STAT_OPTIONS = "pgatour-stat-options"
     PGA_TOUR_PGATOUR_STATS = "pgatour-stats"
     PGA_TOUR_PGATOUR_TOURNAMENT_BROADCAST = "pgatour-tournament-broadcast"
     PGA_TOUR_PGATOUR_TOURNAMENT_COURSE_STATS = "pgatour-tournament-course-stats"
     PGA_TOUR_PGATOUR_TOURNAMENT_FIELD = "pgatour-tournament-field"
+    PGA_TOUR_PGATOUR_TOURNAMENT_LEADERBOARD = "pgatour-tournament-leaderboard"
     PGA_TOUR_PGATOUR_TOURNAMENT_LINKS = "pgatour-tournament-links"
     PGA_TOUR_PGATOUR_TOURNAMENT_OVERVIEW = "pgatour-tournament-overview"
     PGA_TOUR_PGATOUR_TOURNAMENT_PAST_RESULTS = "pgatour-tournament-past-results"
@@ -227592,6 +229110,7 @@ module Crawlora
     SPEEDRUN_COM_SPEEDRUN_CATEGORY_DETAIL = "speedrun-category-detail"
     SPEEDRUN_COM_SPEEDRUN_CATEGORY_RECORDS = "speedrun-category-records"
     SPEEDRUN_COM_SPEEDRUN_CATEGORY_VARIABLES = "speedrun-category-variables"
+    SPEEDRUN_COM_SPEEDRUN_DERIVED_GAMES = "speedrun-derived-games"
     SPEEDRUN_COM_SPEEDRUN_GAME_DETAIL = "speedrun-game-detail"
     SPEEDRUN_COM_SPEEDRUN_GAME_LEADERBOARD = "speedrun-game-leaderboard"
     SPEEDRUN_COM_SPEEDRUN_GAME_SUMMARY = "speedrun-game-summary"
@@ -228468,7 +229987,9 @@ module Crawlora
     WTA_COACH = "wta-coach"
     WTA_COACHES = "wta-coaches"
     WTA_COUNTRIES = "wta-countries"
+    WTA_MATCH_POINT_BY_POINT = "wta-match-point-by-point"
     WTA_MATCH_STATES = "wta-match-states"
+    WTA_MATCH_STATS = "wta-match-stats"
     WTA_PLAYER = "wta-player"
     WTA_PLAYER_DETAILED = "wta-player-detailed"
     WTA_PLAYER_HEAD_TO_HEAD = "wta-player-head-to-head"
