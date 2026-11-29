@@ -112773,6 +112773,93 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "maxpreps-season-brackets" => {
+      "id" => "maxpreps-season-brackets",
+      "method" => "GET",
+      "path" => "/maxpreps/season-brackets",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "stateCode",
+          "in" => "query",
+          "type" => "string",
+          "required" => true,
+          "enum" => [
+            "AL",
+            "AK",
+            "AZ",
+            "AR",
+            "CA",
+            "CO",
+            "CT",
+            "DE",
+            "FL",
+            "GA",
+            "HI",
+            "ID",
+            "IL",
+            "IN",
+            "IA",
+            "KS",
+            "KY",
+            "LA",
+            "ME",
+            "MD",
+            "MA",
+            "MI",
+            "MN",
+            "MS",
+            "MO",
+            "MT",
+            "NE",
+            "NV",
+            "NH",
+            "NJ",
+            "NM",
+            "NY",
+            "NC",
+            "ND",
+            "OH",
+            "OK",
+            "OR",
+            "PA",
+            "RI",
+            "SC",
+            "SD",
+            "TN",
+            "TX",
+            "UT",
+            "VT",
+            "VA",
+            "WA",
+            "DC",
+            "WV",
+            "WI",
+            "WY",
+            "NN",
+            "PS"
+          ]
+        },
+        {
+          "name" => "sportSeasonId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "maxpreps-season-navigation" => {
       "id" => "maxpreps-season-navigation",
       "method" => "GET",
@@ -113098,6 +113185,70 @@ module Crawlora
       "id" => "maxpreps-team-schedule",
       "method" => "GET",
       "path" => "/maxpreps/team-schedule",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "teamId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "sportSeasonId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "maxpreps-team-season-game-stats" => {
+      "id" => "maxpreps-team-season-game-stats",
+      "method" => "GET",
+      "path" => "/maxpreps/team-season-game-stats",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "teamId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "sportSeasonId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "maxpreps-team-season-stats" => {
+      "id" => "maxpreps-team-season-stats",
+      "method" => "GET",
+      "path" => "/maxpreps/team-season-stats",
       "pathParams" => [],
       "queryParams" => [
         {
@@ -222773,6 +222924,7 @@ module Crawlora
       "maxpreps_school_seasons" => "maxpreps-school-seasons",
       "maxpreps_school_zip_search" => "maxpreps-school-zip-search",
       "maxpreps_scoreboard" => "maxpreps-scoreboard",
+      "maxpreps_season_brackets" => "maxpreps-season-brackets",
       "maxpreps_season_navigation" => "maxpreps-season-navigation",
       "maxpreps_sports" => "maxpreps-sports",
       "maxpreps_states" => "maxpreps-states",
@@ -222782,6 +222934,8 @@ module Crawlora
       "maxpreps_team_rankings" => "maxpreps-team-rankings",
       "maxpreps_team_roster_summary" => "maxpreps-team-roster-summary",
       "maxpreps_team_schedule" => "maxpreps-team-schedule",
+      "maxpreps_team_season_game_stats" => "maxpreps-team-season-game-stats",
+      "maxpreps_team_season_stats" => "maxpreps-team-season-stats",
       "maxpreps_team_stat_leaders" => "maxpreps-team-stat-leaders",
       "maxpreps_tournament_sports" => "maxpreps-tournament-sports"
     },
@@ -226166,7 +226320,7 @@ module Crawlora
     }
   }.freeze
 
-  OPERATION_COUNT = 5608
+  OPERATION_COUNT = 5611
 
   module OperationId
     ABC_NEWS_ABCNEWS_ARTICLE = "abcnews-article"
@@ -228904,6 +229058,7 @@ module Crawlora
     MAX_PREPS_MAXPREPS_SCHOOL_SEASONS = "maxpreps-school-seasons"
     MAX_PREPS_MAXPREPS_SCHOOL_ZIP_SEARCH = "maxpreps-school-zip-search"
     MAX_PREPS_MAXPREPS_SCOREBOARD = "maxpreps-scoreboard"
+    MAX_PREPS_MAXPREPS_SEASON_BRACKETS = "maxpreps-season-brackets"
     MAX_PREPS_MAXPREPS_SEASON_NAVIGATION = "maxpreps-season-navigation"
     MAX_PREPS_MAXPREPS_SPORTS = "maxpreps-sports"
     MAX_PREPS_MAXPREPS_STATES = "maxpreps-states"
@@ -228913,6 +229068,8 @@ module Crawlora
     MAX_PREPS_MAXPREPS_TEAM_RANKINGS = "maxpreps-team-rankings"
     MAX_PREPS_MAXPREPS_TEAM_ROSTER_SUMMARY = "maxpreps-team-roster-summary"
     MAX_PREPS_MAXPREPS_TEAM_SCHEDULE = "maxpreps-team-schedule"
+    MAX_PREPS_MAXPREPS_TEAM_SEASON_GAME_STATS = "maxpreps-team-season-game-stats"
+    MAX_PREPS_MAXPREPS_TEAM_SEASON_STATS = "maxpreps-team-season-stats"
     MAX_PREPS_MAXPREPS_TEAM_STAT_LEADERS = "maxpreps-team-stat-leaders"
     MAX_PREPS_MAXPREPS_TOURNAMENT_SPORTS = "maxpreps-tournament-sports"
     MC_DONALDS_MCDONALDS_CATEGORIES = "mcdonalds-categories"
