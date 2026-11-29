@@ -16773,6 +16773,61 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "booksy-treatments" => {
+      "id" => "booksy-treatments",
+      "method" => "GET",
+      "path" => "/booksy/treatments",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "category",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "limit",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "country",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "boots-search" => {
       "id" => "boots-search",
       "method" => "GET",
@@ -219245,7 +219300,8 @@ module Crawlora
       "business_reviews" => "booksy-business-reviews",
       "businesses" => "booksy-businesses",
       "categories" => "booksy-categories",
-      "treatment_hints" => "booksy-treatment-hints"
+      "treatment_hints" => "booksy-treatment-hints",
+      "treatments" => "booksy-treatments"
     },
     "boots" => {
       "search" => "boots-search",
@@ -225457,7 +225513,7 @@ module Crawlora
     }
   }.freeze
 
-  OPERATION_COUNT = 5590
+  OPERATION_COUNT = 5591
 
   module OperationId
     ABC_NEWS_ABCNEWS_ARTICLE = "abcnews-article"
@@ -225870,6 +225926,7 @@ module Crawlora
     BOOKSY_BUSINESSES = "booksy-businesses"
     BOOKSY_CATEGORIES = "booksy-categories"
     BOOKSY_TREATMENT_HINTS = "booksy-treatment-hints"
+    BOOKSY_TREATMENTS = "booksy-treatments"
     BOOTS_SEARCH = "boots-search"
     BOOTS_SUGGEST = "boots-suggest"
     BOSTON_GLOBE_BOSTONGLOBE_NEWS = "bostonglobe-news"
