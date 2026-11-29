@@ -15131,6 +15131,116 @@ module Crawlora
       ],
       "paginatable" => true
     },
+    "boardgamegeek-blog" => {
+      "id" => "boardgamegeek-blog",
+      "method" => "GET",
+      "path" => "/boardgamegeek/blog/{id}",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-blogpost" => {
+      "id" => "boardgamegeek-blogpost",
+      "method" => "GET",
+      "path" => "/boardgamegeek/blogpost/{id}",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-blogposts" => {
+      "id" => "boardgamegeek-blogposts",
+      "method" => "GET",
+      "path" => "/boardgamegeek/blogposts",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "sort",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "recent",
+            "hot"
+          ]
+        },
+        {
+          "name" => "bloggerid",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-blogs" => {
+      "id" => "boardgamegeek-blogs",
+      "method" => "GET",
+      "path" => "/boardgamegeek/blogs",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "sort",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "active",
+            "recent"
+          ]
+        },
+        {
+          "name" => "pageid",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "boardgamegeek-cardsets" => {
       "id" => "boardgamegeek-cardsets",
       "method" => "GET",
@@ -53969,11 +54079,6 @@ module Crawlora
           "name" => "country",
           "in" => "query",
           "type" => "string"
-        },
-        {
-          "name" => "allowCountries",
-          "in" => "query",
-          "type" => "string"
         }
       ],
       "formParams" => [],
@@ -73179,6 +73284,291 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "futgg-fc27-cheapest-by-rating" => {
+      "id" => "futgg-fc27-cheapest-by-rating",
+      "method" => "GET",
+      "path" => "/futgg/fc27/cheapest-by-rating",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "platform",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "ps5",
+            "pc"
+          ]
+        },
+        {
+          "name" => "nation_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "league_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "club_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "rarity_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "rarity_squad_id",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array"
+        },
+        {
+          "name" => "excluded_rarity_squad_id",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array"
+        },
+        {
+          "name" => "positions",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "0",
+            "3",
+            "5",
+            "7",
+            "10",
+            "12",
+            "14",
+            "16",
+            "18",
+            "23",
+            "25",
+            "27"
+          ]
+        },
+        {
+          "name" => "foot",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name" => "gender",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name" => "body_types",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "name" => "accelerate_types",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name" => "name",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "skill_moves",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "name" => "weak_foot",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "name" => "holographic_type",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name" => "show_holographics",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "true",
+            "only"
+          ]
+        },
+        {
+          "name" => "overall__gte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "overall__lte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "grading_score__gte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "grading_score__lte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "price__gte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "price__lte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "number_of_positions__gte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "number_of_positions__lte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "playstyles_count__gte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "playstyles_count__lte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "playstyles_plus_count__gte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "playstyles_plus_count__lte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "role_plus_count__gte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "role_plus_count__lte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "role_plus_plus_count__gte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "role_plus_plus_count__lte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "pc_price__gte",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "pc_price__lte",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-cheapest-price-per-rating" => {
+      "id" => "futgg-fc27-cheapest-price-per-rating",
+      "method" => "GET",
+      "path" => "/futgg/fc27/cheapest-price-per-rating",
+      "pathParams" => [],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "futgg-fc27-chemistry-style-roles" => {
       "id" => "futgg-fc27-chemistry-style-roles",
       "method" => "GET",
@@ -74233,6 +74623,47 @@ module Crawlora
           ]
         }
       ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-recent-changes" => {
+      "id" => "futgg-fc27-recent-changes",
+      "method" => "GET",
+      "path" => "/futgg/fc27/recent-changes",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
+    "futgg-fc27-rush" => {
+      "id" => "futgg-fc27-rush",
+      "method" => "GET",
+      "path" => "/futgg/fc27/rush",
+      "pathParams" => [],
+      "queryParams" => [],
       "formParams" => [],
       "bodyParam" => nil,
       "bodyRequired" => false,
@@ -100854,6 +101285,49 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "klook-cities" => {
+      "id" => "klook-cities",
+      "method" => "GET",
+      "path" => "/klook/cities",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "scope",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "city",
+            "country"
+          ]
+        },
+        {
+          "name" => "query",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "per_page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
     "klook-destinations" => {
       "id" => "klook-destinations",
       "method" => "GET",
@@ -125343,6 +125817,44 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "modrinth-project-members" => {
+      "id" => "modrinth-project-members",
+      "method" => "GET",
+      "path" => "/modrinth/project/{id}/members",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "modrinth-project-organization" => {
+      "id" => "modrinth-project-organization",
+      "method" => "GET",
+      "path" => "/modrinth/project/{id}/organization",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "modrinth-project-versions" => {
       "id" => "modrinth-project-versions",
       "method" => "GET",
@@ -125573,6 +126085,49 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "modrinth-team-members" => {
+      "id" => "modrinth-team-members",
+      "method" => "GET",
+      "path" => "/modrinth/team/{id}/members",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "modrinth-teams" => {
+      "id" => "modrinth-teams",
+      "method" => "GET",
+      "path" => "/modrinth/teams",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "ids",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "modrinth-forge-updates" => {
       "id" => "modrinth-forge-updates",
       "method" => "GET",
@@ -125597,6 +126152,87 @@ module Crawlora
       "consumes" => [
         "application/json"
       ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "modrinth-user" => {
+      "id" => "modrinth-user",
+      "method" => "GET",
+      "path" => "/modrinth/user/{id}",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "modrinth-user-collections" => {
+      "id" => "modrinth-user-collections",
+      "method" => "GET",
+      "path" => "/modrinth/user/{id}/collections",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "modrinth-user-projects" => {
+      "id" => "modrinth-user-projects",
+      "method" => "GET",
+      "path" => "/modrinth/user/{id}/projects",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "modrinth-users" => {
+      "id" => "modrinth-users",
+      "method" => "GET",
+      "path" => "/modrinth/users",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "ids",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
       "produces" => [
         "application/json"
       ],
@@ -219262,6 +219898,10 @@ module Crawlora
       "valorant_leaderboard" => "bo3-valorant-leaderboard"
     },
     "board_game_geek" => {
+      "boardgamegeek_blog" => "boardgamegeek-blog",
+      "boardgamegeek_blogpost" => "boardgamegeek-blogpost",
+      "boardgamegeek_blogposts" => "boardgamegeek-blogposts",
+      "boardgamegeek_blogs" => "boardgamegeek-blogs",
       "boardgamegeek_cardsets" => "boardgamegeek-cardsets",
       "boardgamegeek_entity" => "boardgamegeek-entity",
       "boardgamegeek_game" => "boardgamegeek-game",
@@ -220881,6 +221521,8 @@ module Crawlora
     "fut_gg" => {
       "futgg_fc27_campaign_squads" => "futgg-fc27-campaign-squads",
       "futgg_fc27_catalog" => "futgg-fc27-catalog",
+      "futgg_fc27_cheapest_by_rating" => "futgg-fc27-cheapest-by-rating",
+      "futgg_fc27_cheapest_price_per_rating" => "futgg-fc27-cheapest-price-per-rating",
       "futgg_fc27_chemistry_style_roles" => "futgg-fc27-chemistry-style-roles",
       "futgg_fc27_definitions" => "futgg-fc27-definitions",
       "futgg_fc27_evolutions" => "futgg-fc27-evolutions",
@@ -220902,6 +221544,8 @@ module Crawlora
       "futgg_fc27_price_index" => "futgg-fc27-price-index",
       "futgg_fc27_price_range_changes" => "futgg-fc27-price-range-changes",
       "futgg_fc27_prices" => "futgg-fc27-prices",
+      "futgg_fc27_recent_changes" => "futgg-fc27-recent-changes",
+      "futgg_fc27_rush" => "futgg-fc27-rush",
       "futgg_fc27_sbc_categories" => "futgg-fc27-sbc-categories",
       "futgg_fc27_sbc_sets" => "futgg-fc27-sbc-sets",
       "futgg_fc27_sbc_set_by_challenge" => "futgg-fc27-sbc-set-by-challenge",
@@ -221777,6 +222421,7 @@ module Crawlora
       "attractions_search" => "klook-attractions-search",
       "attractions_suggest" => "klook-attractions-suggest",
       "categories" => "klook-categories",
+      "cities" => "klook-cities",
       "destinations" => "klook-destinations",
       "hot" => "klook-hot",
       "interests" => "klook-interests",
@@ -222327,6 +222972,8 @@ module Crawlora
       "check_project" => "modrinth-check-project",
       "dependencies" => "modrinth-dependencies",
       "project_disclosures" => "modrinth-project-disclosures",
+      "project_members" => "modrinth-project-members",
+      "project_organization" => "modrinth-project-organization",
       "project_versions" => "modrinth-project-versions",
       "project_version" => "modrinth-project-version",
       "projects" => "modrinth-projects",
@@ -222335,7 +222982,13 @@ module Crawlora
       "statistics" => "modrinth-statistics",
       "license" => "modrinth-license",
       "tags" => "modrinth-tags",
+      "team_members" => "modrinth-team-members",
+      "teams" => "modrinth-teams",
       "forge_updates" => "modrinth-forge-updates",
+      "user" => "modrinth-user",
+      "user_collections" => "modrinth-user-collections",
+      "user_projects" => "modrinth-user-projects",
+      "users" => "modrinth-users",
       "search_v3" => "modrinth-search-v3",
       "search_v3_body" => "modrinth-search-v3-body",
       "search_v3_options" => "modrinth-search-v3-options",
@@ -225513,7 +226166,7 @@ module Crawlora
     }
   }.freeze
 
-  OPERATION_COUNT = 5591
+  OPERATION_COUNT = 5608
 
   module OperationId
     ABC_NEWS_ABCNEWS_ARTICLE = "abcnews-article"
@@ -225893,6 +226546,10 @@ module Crawlora
     BO3_TOURNAMENTS = "bo3-tournaments"
     BO3_TRANSFERS = "bo3-transfers"
     BO3_VALORANT_LEADERBOARD = "bo3-valorant-leaderboard"
+    BOARD_GAME_GEEK_BOARDGAMEGEEK_BLOG = "boardgamegeek-blog"
+    BOARD_GAME_GEEK_BOARDGAMEGEEK_BLOGPOST = "boardgamegeek-blogpost"
+    BOARD_GAME_GEEK_BOARDGAMEGEEK_BLOGPOSTS = "boardgamegeek-blogposts"
+    BOARD_GAME_GEEK_BOARDGAMEGEEK_BLOGS = "boardgamegeek-blogs"
     BOARD_GAME_GEEK_BOARDGAMEGEEK_CARDSETS = "boardgamegeek-cardsets"
     BOARD_GAME_GEEK_BOARDGAMEGEEK_ENTITY = "boardgamegeek-entity"
     BOARD_GAME_GEEK_BOARDGAMEGEEK_GAME = "boardgamegeek-game"
@@ -227233,6 +227890,8 @@ module Crawlora
     FUSSBALL_DE_FUSSBALLDE_TOP_SCORERS = "fussballde-top-scorers"
     FUT_GG_FUTGG_FC27_CAMPAIGN_SQUADS = "futgg-fc27-campaign-squads"
     FUT_GG_FUTGG_FC27_CATALOG = "futgg-fc27-catalog"
+    FUT_GG_FUTGG_FC27_CHEAPEST_BY_RATING = "futgg-fc27-cheapest-by-rating"
+    FUT_GG_FUTGG_FC27_CHEAPEST_PRICE_PER_RATING = "futgg-fc27-cheapest-price-per-rating"
     FUT_GG_FUTGG_FC27_CHEMISTRY_STYLE_ROLES = "futgg-fc27-chemistry-style-roles"
     FUT_GG_FUTGG_FC27_DEFINITIONS = "futgg-fc27-definitions"
     FUT_GG_FUTGG_FC27_EVOLUTION = "futgg-fc27-evolution"
@@ -227254,6 +227913,8 @@ module Crawlora
     FUT_GG_FUTGG_FC27_PRICE_INDEX = "futgg-fc27-price-index"
     FUT_GG_FUTGG_FC27_PRICE_RANGE_CHANGES = "futgg-fc27-price-range-changes"
     FUT_GG_FUTGG_FC27_PRICES = "futgg-fc27-prices"
+    FUT_GG_FUTGG_FC27_RECENT_CHANGES = "futgg-fc27-recent-changes"
+    FUT_GG_FUTGG_FC27_RUSH = "futgg-fc27-rush"
     FUT_GG_FUTGG_FC27_SBC_CATEGORIES = "futgg-fc27-sbc-categories"
     FUT_GG_FUTGG_FC27_SBC_SET = "futgg-fc27-sbc-set"
     FUT_GG_FUTGG_FC27_SBC_SET_BY_CHALLENGE = "futgg-fc27-sbc-set-by-challenge"
@@ -227947,6 +228608,7 @@ module Crawlora
     KLOOK_ATTRACTIONS_SEARCH = "klook-attractions-search"
     KLOOK_ATTRACTIONS_SUGGEST = "klook-attractions-suggest"
     KLOOK_CATEGORIES = "klook-categories"
+    KLOOK_CITIES = "klook-cities"
     KLOOK_DESTINATIONS = "klook-destinations"
     KLOOK_HOT = "klook-hot"
     KLOOK_INTERESTS = "klook-interests"
@@ -228428,6 +229090,8 @@ module Crawlora
     MODRINTH_ORGANIZATIONS = "modrinth-organizations"
     MODRINTH_PROJECT = "modrinth-project"
     MODRINTH_PROJECT_DISCLOSURES = "modrinth-project-disclosures"
+    MODRINTH_PROJECT_MEMBERS = "modrinth-project-members"
+    MODRINTH_PROJECT_ORGANIZATION = "modrinth-project-organization"
     MODRINTH_PROJECT_VERSION = "modrinth-project-version"
     MODRINTH_PROJECT_VERSIONS = "modrinth-project-versions"
     MODRINTH_PROJECTS = "modrinth-projects"
@@ -228438,6 +229102,12 @@ module Crawlora
     MODRINTH_SEARCH_V3_OPTIONS = "modrinth-search-v3-options"
     MODRINTH_STATISTICS = "modrinth-statistics"
     MODRINTH_TAGS = "modrinth-tags"
+    MODRINTH_TEAM_MEMBERS = "modrinth-team-members"
+    MODRINTH_TEAMS = "modrinth-teams"
+    MODRINTH_USER = "modrinth-user"
+    MODRINTH_USER_COLLECTIONS = "modrinth-user-collections"
+    MODRINTH_USER_PROJECTS = "modrinth-user-projects"
+    MODRINTH_USERS = "modrinth-users"
     MODRINTH_VERSION = "modrinth-version"
     MODRINTH_VERSIONS = "modrinth-versions"
     MONCLER_CATEGORIES = "moncler-categories"

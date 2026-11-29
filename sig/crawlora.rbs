@@ -613,6 +613,10 @@ module Crawlora
 
   class BoardGameGeekGroup
     def initialize: (Client, Hash[String, String]) -> void
+    def boardgamegeek_blog: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def boardgamegeek_blogpost: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def boardgamegeek_blogposts: (?sort: "recent" | "hot", ?bloggerid: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def boardgamegeek_blogs: (?sort: "active" | "recent", ?pageid: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def boardgamegeek_cardsets: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def boardgamegeek_entity: (?type: "family" | "person" | "company" | "property" | "version", ?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def boardgamegeek_game: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -1847,7 +1851,7 @@ module Crawlora
 
   class EpicGamesStoreGroup
     def initialize: (Client, Hash[String, String]) -> void
-    def epicgames_free_promotions: (?locale: String, ?country: String, ?allowCountries: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def epicgames_free_promotions: (?locale: String, ?country: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
   end
 
   class EspnGroup
@@ -2490,6 +2494,8 @@ module Crawlora
     def initialize: (Client, Hash[String, String]) -> void
     def futgg_fc27_campaign_squads: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def futgg_fc27_catalog: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def futgg_fc27_cheapest_by_rating: (?platform: "ps5" | "pc", ?nation_id: Integer, ?league_id: Integer, ?club_id: Integer, ?rarity_id: Integer, ?rarity_squad_id: Array[Integer], ?excluded_rarity_squad_id: Array[Integer], ?positions: Array["0" | "3" | "5" | "7" | "10" | "12" | "14" | "16" | "18" | "23" | "25" | "27"], ?foot: Array["1" | "2"], ?gender: Array["1" | "2"], ?body_types: Array["1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10"], ?accelerate_types: Array["1" | "2" | "3"], ?name: String, ?skill_moves: Array["1" | "2" | "3" | "4" | "5"], ?weak_foot: Array["1" | "2" | "3" | "4" | "5"], ?holographic_type: Array["1" | "2"], ?show_holographics: "true" | "only", ?overall__gte: Integer, ?overall__lte: Integer, ?grading_score__gte: Integer, ?grading_score__lte: Integer, ?price__gte: Integer, ?price__lte: Integer, ?number_of_positions__gte: Integer, ?number_of_positions__lte: Integer, ?playstyles_count__gte: Integer, ?playstyles_count__lte: Integer, ?playstyles_plus_count__gte: Integer, ?playstyles_plus_count__lte: Integer, ?role_plus_count__gte: Integer, ?role_plus_count__lte: Integer, ?role_plus_plus_count__gte: Integer, ?role_plus_plus_count__lte: Integer, ?pc_price__gte: Integer, ?pc_price__lte: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def futgg_fc27_cheapest_price_per_rating: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def futgg_fc27_chemistry_style_roles: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def futgg_fc27_definitions: (?ids: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def futgg_fc27_evolutions: (?page: Integer, ?page_size: Integer, ?name: String, ?only_expired: bool, ?include_cosmetics: bool, ?no_pagination: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -2511,6 +2517,8 @@ module Crawlora
     def futgg_fc27_price_index: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def futgg_fc27_price_range_changes: (?platform: "ps5" | "pc", ?extinct: "yes", ?before: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def futgg_fc27_prices: (?dataset: "player-prices-ps5" | "player-prices-pc" | "player-prices-ps5-dyn" | "player-prices-pc-dyn", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def futgg_fc27_recent_changes: (?page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def futgg_fc27_rush: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def futgg_fc27_sbc_categories: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def futgg_fc27_sbc_sets: (?page: Integer, ?page_size: Integer, ?category_slug: "players" | "upgrades" | "challenges" | "foundations", ?search: String, ?expired_only: bool, ?expiring_soon: bool, ?no_pagination: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def futgg_fc27_sbc_set_by_challenge: (?id: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -3548,6 +3556,7 @@ module Crawlora
     def attractions_search: (?city_id: Integer, ?category_id: Integer, ?sort: "recommended" | "bestselling" | "top_rated" | "price_low_to_high" | "newest", ?price_min: Integer, ?price_max: Integer, ?service_lang_tag: Integer, ?duration_tag: Integer, ?other_filters_tag: Integer, ?page: Integer, ?per_page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def attractions_suggest: (?query: String, ?limit: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def categories: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def cities: (?scope: "city" | "country", ?query: String, ?page: Integer, ?per_page: Integer, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def destinations: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def hot: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def interests: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -4184,6 +4193,8 @@ module Crawlora
     def check_project: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def dependencies: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def project_disclosures: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def project_members: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def project_organization: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def project_versions: (?id: String, ?loaders: String, ?game_versions: String, ?featured: bool, ?include_changelog: bool, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def project_version: (?id: String, ?number: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def projects: (?ids: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
@@ -4192,7 +4203,13 @@ module Crawlora
     def statistics: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def license: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def tags: (?type: "category" | "loader" | "game_version" | "license" | "donation_platform" | "report_type" | "project_type" | "side_type", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def team_members: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def teams: (?ids: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def forge_updates: (?id: String, ?neoforge: "include" | "only", ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def user: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def user_collections: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def user_projects: (?id: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
+    def users: (?ids: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def search_v3: (?query: String, ?index: "relevance" | "downloads" | "follows" | "newest" | "updated" | "date_created" | "date_modified" | "minecraft_java_server.verified_plays_2w" | "minecraft_java_server.ping.data.players_online", ?offset: Integer, ?limit: Integer, ?new_filters: String, ?facets: String, ?filters: String, ?version: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def search_v3_body: (?body: String, ?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
     def search_v3_options: (?_response_type: ("auto" | "json" | "text" | "stream"), ?_timeout: Float, ?_headers: Hash[String, String], **untyped) -> untyped
