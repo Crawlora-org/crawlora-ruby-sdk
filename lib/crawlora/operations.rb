@@ -7859,6 +7859,68 @@ module Crawlora
       ],
       "paginatable" => true
     },
+    "aptoide-stores" => {
+      "id" => "aptoide-stores",
+      "method" => "GET",
+      "path" => "/aptoide/stores",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "order",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "desc",
+            "asc"
+          ]
+        },
+        {
+          "name" => "featured",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "offset",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "limit",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
+    "aptoide-updates" => {
+      "id" => "aptoide-updates",
+      "method" => "POST",
+      "path" => "/aptoide/updates",
+      "pathParams" => [],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => "body",
+      "bodyRequired" => true,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "aptoide-versions" => {
       "id" => "aptoide-versions",
       "method" => "GET",
@@ -86647,6 +86709,83 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "hemmings-clubs" => {
+      "id" => "hemmings-clubs",
+      "method" => "GET",
+      "path" => "/hemmings/clubs",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "make",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "model",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "state",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "club_name",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "order_by",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "clubname",
+            "city"
+          ]
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
+    "hemmings-club" => {
+      "id" => "hemmings-club",
+      "method" => "GET",
+      "path" => "/hemmings/clubs/lookup",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "club_id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "hemmings-dealers" => {
       "id" => "hemmings-dealers",
       "method" => "GET",
@@ -86712,6 +86851,167 @@ module Crawlora
       "path" => "/hemmings/dealers/showroom",
       "pathParams" => [],
       "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-events" => {
+      "id" => "hemmings-events",
+      "method" => "GET",
+      "path" => "/hemmings/events",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "start_date",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "end_date",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "category",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "auction",
+            "car show",
+            "convention",
+            "flea market",
+            "other",
+            "swap meet",
+            "toy show",
+            "truck show"
+          ]
+        },
+        {
+          "name" => "state",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "region",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Mid-Atlantic",
+            "Midwest",
+            "New England",
+            "South",
+            "Southwest",
+            "West"
+          ]
+        },
+        {
+          "name" => "sort",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "date",
+            "state"
+          ]
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
+    "hemmings-events-filters" => {
+      "id" => "hemmings-events-filters",
+      "method" => "GET",
+      "path" => "/hemmings/events/filters",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "start_date",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "end_date",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "category",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "auction",
+            "car show",
+            "convention",
+            "flea market",
+            "other",
+            "swap meet",
+            "toy show",
+            "truck show"
+          ]
+        },
+        {
+          "name" => "state",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "region",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "Mid-Atlantic",
+            "Midwest",
+            "New England",
+            "South",
+            "Southwest",
+            "West"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-event" => {
+      "id" => "hemmings-event",
+      "method" => "GET",
+      "path" => "/hemmings/events/lookup",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "listing_id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
       "formParams" => [],
       "bodyParam" => nil,
       "bodyRequired" => false,
@@ -87028,6 +87328,132 @@ module Crawlora
       "path" => "/hemmings/metros",
       "pathParams" => [],
       "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-museums" => {
+      "id" => "hemmings-museums",
+      "method" => "GET",
+      "path" => "/hemmings/museums",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "keyword",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "name",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "make",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "state",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "country",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "region",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
+    "hemmings-museums-filters" => {
+      "id" => "hemmings-museums-filters",
+      "method" => "GET",
+      "path" => "/hemmings/museums/filters",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "keyword",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "name",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "make",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "state",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "country",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "region",
+          "in" => "query",
+          "type" => "string"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-museum" => {
+      "id" => "hemmings-museum",
+      "method" => "GET",
+      "path" => "/hemmings/museums/lookup",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "museum_id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
       "formParams" => [],
       "bodyParam" => nil,
       "bodyRequired" => false,
@@ -130887,6 +131313,56 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "netshort-hot" => {
+      "id" => "netshort-hot",
+      "method" => "GET",
+      "path" => "/netshort/hot",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "language",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "en",
+            "ar",
+            "cn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "pt",
+            "th",
+            "tr",
+            "vi",
+            "zh"
+          ]
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
     "netshort-label" => {
       "id" => "netshort-label",
       "method" => "GET",
@@ -130974,6 +131450,35 @@ module Crawlora
         "ApiKeyAuth"
       ],
       "paginatable" => true
+    },
+    "netshort-popular-labels" => {
+      "id" => "netshort-popular-labels",
+      "method" => "GET",
+      "path" => "/netshort/popular-labels",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "language",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "en_US",
+            "ja_JP"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
     },
     "netshort-search" => {
       "id" => "netshort-search",
@@ -142796,6 +143301,122 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "peacock-sitemap-urls" => {
+      "id" => "peacock-sitemap-urls",
+      "method" => "GET",
+      "path" => "/peacock/sitemap-urls",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "sitemap",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "per_page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
+    "peacock-sitemaps" => {
+      "id" => "peacock-sitemaps",
+      "method" => "GET",
+      "path" => "/peacock/sitemaps",
+      "pathParams" => [],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "peacock-sports" => {
+      "id" => "peacock-sports",
+      "method" => "GET",
+      "path" => "/peacock/sports",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "league",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "per_page",
+          "in" => "query",
+          "type" => "integer",
+          "enum" => [
+            "24",
+            "30",
+            "100"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
+    "peacock-sports-leagues" => {
+      "id" => "peacock-sports-leagues",
+      "method" => "GET",
+      "path" => "/peacock/sports/leagues",
+      "pathParams" => [],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "peacock-title" => {
       "id" => "peacock-title",
       "method" => "GET",
@@ -142809,6 +143430,25 @@ module Crawlora
           "required" => true
         }
       ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "peacock-vod-channels" => {
+      "id" => "peacock-vod-channels",
+      "method" => "GET",
+      "path" => "/peacock/vod-channels",
+      "pathParams" => [],
+      "queryParams" => [],
       "formParams" => [],
       "bodyParam" => nil,
       "bodyRequired" => false,
@@ -213584,6 +214224,79 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "zedge-creator" => {
+      "id" => "zedge-creator",
+      "method" => "GET",
+      "path" => "/zedge/creator",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "zedge-creator-items" => {
+      "id" => "zedge-creator-items",
+      "method" => "GET",
+      "path" => "/zedge/creator/items",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "content_type",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "wallpaper",
+            "live_wallpaper",
+            "ringtone",
+            "notification_sound"
+          ]
+        },
+        {
+          "name" => "size",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "next",
+          "in" => "query",
+          "type" => "string"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true,
+      "cursorParams" => [
+        "next"
+      ]
+    },
     "zedge-creators" => {
       "id" => "zedge-creators",
       "method" => "GET",
@@ -214282,6 +214995,8 @@ module Crawlora
       "search" => "aptoide-search",
       "similar" => "aptoide-similar",
       "store" => "aptoide-store",
+      "stores" => "aptoide-stores",
+      "updates" => "aptoide-updates",
       "versions" => "aptoide-versions"
     },
     "arbys" => {
@@ -216552,14 +217267,22 @@ module Crawlora
       "partner_auctions" => "hemmings-partner-auctions",
       "sold_auctions" => "hemmings-sold-auctions",
       "catalog" => "hemmings-catalog",
+      "clubs" => "hemmings-clubs",
+      "club" => "hemmings-club",
       "dealers" => "hemmings-dealers",
       "dealers_by_location" => "hemmings-dealers-by-location",
       "dealer_showroom" => "hemmings-dealer-showroom",
+      "events" => "hemmings-events",
+      "events_filters" => "hemmings-events-filters",
+      "event" => "hemmings-event",
       "filters" => "hemmings-filters",
       "listing" => "hemmings-listing",
       "search" => "hemmings-search",
       "sold_classifieds" => "hemmings-sold-classifieds",
       "metros" => "hemmings-metros",
+      "museums" => "hemmings-museums",
+      "museums_filters" => "hemmings-museums-filters",
+      "museum" => "hemmings-museum",
       "parts_filters" => "hemmings-parts-filters",
       "part" => "hemmings-part",
       "parts" => "hemmings-parts",
@@ -217770,8 +218493,10 @@ module Crawlora
       "netshort_browse" => "netshort-browse",
       "netshort_genres" => "netshort-genres",
       "netshort_home" => "netshort-home",
+      "netshort_hot" => "netshort-hot",
       "netshort_label" => "netshort-label",
       "netshort_plots" => "netshort-plots",
+      "netshort_popular_labels" => "netshort-popular-labels",
       "netshort_search" => "netshort-search",
       "netshort_title" => "netshort-title",
       "netshort_toplist" => "netshort-toplist"
@@ -218185,7 +218910,12 @@ module Crawlora
       "genres" => "peacock-genres",
       "page" => "peacock-page",
       "season" => "peacock-season",
-      "title" => "peacock-title"
+      "sitemap_urls" => "peacock-sitemap-urls",
+      "sitemaps" => "peacock-sitemaps",
+      "sports" => "peacock-sports",
+      "sports_leagues" => "peacock-sports-leagues",
+      "title" => "peacock-title",
+      "vod_channels" => "peacock-vod-channels"
     },
     "people" => {
       "article" => "people-article",
@@ -220652,6 +221382,8 @@ module Crawlora
     "zedge" => {
       "browse" => "zedge-browse",
       "categories" => "zedge-categories",
+      "creator" => "zedge-creator",
+      "creator_items" => "zedge-creator-items",
       "creators" => "zedge-creators",
       "item" => "zedge-item",
       "tags" => "zedge-tags",
@@ -220672,7 +221404,7 @@ module Crawlora
     }
   }.freeze
 
-  OPERATION_COUNT = 5492
+  OPERATION_COUNT = 5511
 
   module OperationId
     ABC_NEWS_ABCNEWS_ARTICLE = "abcnews-article"
@@ -220864,6 +221596,8 @@ module Crawlora
     APTOIDE_SEARCH = "aptoide-search"
     APTOIDE_SIMILAR = "aptoide-similar"
     APTOIDE_STORE = "aptoide-store"
+    APTOIDE_STORES = "aptoide-stores"
+    APTOIDE_UPDATES = "aptoide-updates"
     APTOIDE_VERSIONS = "aptoide-versions"
     ARBYS_CATEGORIES = "arbys-categories"
     ARBYS_DIRECTORY = "arbys-directory"
@@ -222738,12 +223472,20 @@ module Crawlora
     HEARTHSTONE_NEWS = "hearthstone-news"
     HEMMINGS_AUCTION = "hemmings-auction"
     HEMMINGS_CATALOG = "hemmings-catalog"
+    HEMMINGS_CLUB = "hemmings-club"
+    HEMMINGS_CLUBS = "hemmings-clubs"
     HEMMINGS_DEALER_SHOWROOM = "hemmings-dealer-showroom"
     HEMMINGS_DEALERS = "hemmings-dealers"
     HEMMINGS_DEALERS_BY_LOCATION = "hemmings-dealers-by-location"
+    HEMMINGS_EVENT = "hemmings-event"
+    HEMMINGS_EVENTS = "hemmings-events"
+    HEMMINGS_EVENTS_FILTERS = "hemmings-events-filters"
     HEMMINGS_FILTERS = "hemmings-filters"
     HEMMINGS_LISTING = "hemmings-listing"
     HEMMINGS_METROS = "hemmings-metros"
+    HEMMINGS_MUSEUM = "hemmings-museum"
+    HEMMINGS_MUSEUMS = "hemmings-museums"
+    HEMMINGS_MUSEUMS_FILTERS = "hemmings-museums-filters"
     HEMMINGS_PART = "hemmings-part"
     HEMMINGS_PARTNER_AUCTIONS = "hemmings-partner-auctions"
     HEMMINGS_PARTS = "hemmings-parts"
@@ -223725,8 +224467,10 @@ module Crawlora
     NET_SHORT_NETSHORT_BROWSE = "netshort-browse"
     NET_SHORT_NETSHORT_GENRES = "netshort-genres"
     NET_SHORT_NETSHORT_HOME = "netshort-home"
+    NET_SHORT_NETSHORT_HOT = "netshort-hot"
     NET_SHORT_NETSHORT_LABEL = "netshort-label"
     NET_SHORT_NETSHORT_PLOTS = "netshort-plots"
+    NET_SHORT_NETSHORT_POPULAR_LABELS = "netshort-popular-labels"
     NET_SHORT_NETSHORT_SEARCH = "netshort-search"
     NET_SHORT_NETSHORT_TITLE = "netshort-title"
     NET_SHORT_NETSHORT_TOPLIST = "netshort-toplist"
@@ -224061,7 +224805,12 @@ module Crawlora
     PEACOCK_GENRES = "peacock-genres"
     PEACOCK_PAGE = "peacock-page"
     PEACOCK_SEASON = "peacock-season"
+    PEACOCK_SITEMAP_URLS = "peacock-sitemap-urls"
+    PEACOCK_SITEMAPS = "peacock-sitemaps"
+    PEACOCK_SPORTS = "peacock-sports"
+    PEACOCK_SPORTS_LEAGUES = "peacock-sports-leagues"
     PEACOCK_TITLE = "peacock-title"
+    PEACOCK_VOD_CHANNELS = "peacock-vod-channels"
     PEOPLE_ARTICLE = "people-article"
     PEOPLE_AUTHOR = "people-author"
     PEOPLE_HEADLINES = "people-headlines"
@@ -226154,6 +226903,8 @@ module Crawlora
     ZDNET_SECTIONS = "zdnet-sections"
     ZEDGE_BROWSE = "zedge-browse"
     ZEDGE_CATEGORIES = "zedge-categories"
+    ZEDGE_CREATOR = "zedge-creator"
+    ZEDGE_CREATOR_ITEMS = "zedge-creator-items"
     ZEDGE_CREATORS = "zedge-creators"
     ZEDGE_ITEM = "zedge-item"
     ZEDGE_TAGS = "zedge-tags"
