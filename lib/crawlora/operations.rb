@@ -2997,6 +2997,32 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "allrecipes-author" => {
+      "id" => "allrecipes-author",
+      "method" => "GET",
+      "path" => "/allrecipes/author",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "url",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "allrecipes-categories" => {
       "id" => "allrecipes-categories",
       "method" => "GET",
@@ -3061,17 +3087,53 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
-    "allrecipes-search" => {
-      "id" => "allrecipes-search",
+    "allrecipes-reviews" => {
+      "id" => "allrecipes-reviews",
       "method" => "GET",
-      "path" => "/allrecipes/search",
+      "path" => "/allrecipes/reviews",
       "pathParams" => [],
       "queryParams" => [
         {
-          "name" => "q",
+          "name" => "doc_id",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "url",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "sort",
           "in" => "query",
           "type" => "string",
-          "required" => true
+          "enum" => [
+            "newest",
+            "oldest",
+            "most_helpful",
+            "most_positive",
+            "least_positive"
+          ]
+        },
+        {
+          "name" => "stars",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "with_photo",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "limit",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "cursor",
+          "in" => "query",
+          "type" => "string"
         }
       ],
       "formParams" => [],
@@ -3085,7 +3147,43 @@ module Crawlora
       ],
       "security" => [
         "ApiKeyAuth"
+      ],
+      "paginatable" => true,
+      "cursorParams" => [
+        "cursor"
       ]
+    },
+    "allrecipes-search" => {
+      "id" => "allrecipes-search",
+      "method" => "GET",
+      "path" => "/allrecipes/search",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "q",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "offset",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
     },
     "allrecipes-taxonomy" => {
       "id" => "allrecipes-taxonomy",
@@ -49656,6 +49754,78 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "discord-app-collections" => {
+      "id" => "discord-app-collections",
+      "method" => "GET",
+      "path" => "/discord/app-collections",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "surface",
+          "in" => "query",
+          "type" => "integer",
+          "enum" => [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name" => "platform",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "locale",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "id",
+            "da",
+            "de",
+            "en-GB",
+            "en-US",
+            "es-ES",
+            "es-419",
+            "fr",
+            "hr",
+            "it",
+            "lt",
+            "hu",
+            "nl",
+            "no",
+            "pl",
+            "pt-BR",
+            "ro",
+            "fi",
+            "sv-SE",
+            "vi",
+            "tr",
+            "cs",
+            "el",
+            "bg",
+            "ru",
+            "uk",
+            "hi",
+            "th",
+            "zh-CN",
+            "ja",
+            "zh-TW",
+            "ko"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "discord-app-rpc" => {
       "id" => "discord-app-rpc",
       "method" => "GET",
@@ -49909,6 +50079,54 @@ module Crawlora
         "ApiKeyAuth"
       ],
       "paginatable" => true
+    },
+    "discord-template" => {
+      "id" => "discord-template",
+      "method" => "GET",
+      "path" => "/discord/template",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "code",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "discord-widget" => {
+      "id" => "discord-widget",
+      "method" => "GET",
+      "path" => "/discord/widget",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "guild_id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
     },
     "dollartree-blog-article" => {
       "id" => "dollartree-blog-article",
@@ -86477,6 +86695,12 @@ module Crawlora
       "pathParams" => [],
       "queryParams" => [
         {
+          "name" => "ids",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array"
+        },
+        {
           "name" => "page",
           "in" => "query",
           "type" => "integer"
@@ -86535,7 +86759,13 @@ module Crawlora
         {
           "name" => "gameMode",
           "in" => "query",
-          "type" => "string"
+          "type" => "string",
+          "enum" => [
+            "arena",
+            "battlegrounds",
+            "duels",
+            "mercenaries"
+          ]
         },
         {
           "name" => "collectible",
@@ -86555,36 +86785,23 @@ module Crawlora
         {
           "name" => "filterLocale",
           "in" => "query",
-          "type" => "string"
-        },
-        {
-          "name" => "deckcode",
-          "in" => "query",
-          "type" => "string"
-        },
-        {
-          "name" => "cardSetId",
-          "in" => "query",
-          "collectionFormat" => "csv",
-          "type" => "array"
-        },
-        {
-          "name" => "spellSchoolId",
-          "in" => "query",
-          "collectionFormat" => "csv",
-          "type" => "array"
-        },
-        {
-          "name" => "rarityId",
-          "in" => "query",
-          "collectionFormat" => "csv",
-          "type" => "array"
-        },
-        {
-          "name" => "cardTypeId",
-          "in" => "query",
-          "collectionFormat" => "csv",
-          "type" => "array"
+          "type" => "string",
+          "enum" => [
+            "de-de",
+            "en-gb",
+            "en-us",
+            "es-es",
+            "es-mx",
+            "fr-fr",
+            "it-it",
+            "ja-jp",
+            "ko-kr",
+            "pl-pl",
+            "pt-br",
+            "ru-ru",
+            "th-th",
+            "zh-tw"
+          ]
         },
         {
           "name" => "manaCost",
@@ -86600,12 +86817,6 @@ module Crawlora
         },
         {
           "name" => "health",
-          "in" => "query",
-          "collectionFormat" => "csv",
-          "type" => "array"
-        },
-        {
-          "name" => "armor",
           "in" => "query",
           "collectionFormat" => "csv",
           "type" => "array"
@@ -86637,11 +86848,6 @@ module Crawlora
           "type" => "string"
         },
         {
-          "name" => "deckFormat",
-          "in" => "query",
-          "type" => "string"
-        },
-        {
           "name" => "tier",
           "in" => "query",
           "collectionFormat" => "csv",
@@ -86659,26 +86865,26 @@ module Crawlora
         {
           "name" => "mercenaryRole",
           "in" => "query",
-          "type" => "string"
+          "type" => "string",
+          "enum" => [
+            "caster",
+            "fighter",
+            "tank"
+          ]
         },
         {
           "name" => "mercenaryFaction",
           "in" => "query",
-          "type" => "string"
-        },
-        {
-          "name" => "viewMode",
-          "in" => "query",
           "type" => "string",
           "enum" => [
-            "grid",
-            "table"
+            "alliance",
+            "horde",
+            "empire",
+            "explorer",
+            "legion",
+            "pirate",
+            "scourge"
           ]
-        },
-        {
-          "name" => "cardBackCategory",
-          "in" => "query",
-          "type" => "string"
         },
         {
           "name" => "spellSchool",
@@ -86688,17 +86894,24 @@ module Crawlora
         {
           "name" => "faction",
           "in" => "query",
-          "type" => "string"
+          "type" => "string",
+          "enum" => [
+            "grimy_goons",
+            "jade_lotus",
+            "kabal",
+            "zerg",
+            "terran",
+            "protoss"
+          ]
         },
         {
           "name" => "bgGameMode",
           "in" => "query",
-          "type" => "string"
-        },
-        {
-          "name" => "zilliaxMod",
-          "in" => "query",
-          "type" => "boolean"
+          "type" => "string",
+          "enum" => [
+            "solos",
+            "duos"
+          ]
         }
       ],
       "formParams" => [],
@@ -105473,6 +105686,50 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "limitless-card-page" => {
+      "id" => "limitless-card-page",
+      "method" => "GET",
+      "path" => "/limitless/card/page",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "set",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "number",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "source",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "global",
+            "japan"
+          ]
+        },
+        {
+          "name" => "all_formats",
+          "in" => "query",
+          "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "limitless-cards" => {
       "id" => "limitless-cards",
       "method" => "GET",
@@ -105575,6 +105832,66 @@ module Crawlora
           "name" => "format",
           "in" => "query",
           "type" => "string"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-deck-cards" => {
+      "id" => "limitless-deck-cards",
+      "method" => "GET",
+      "path" => "/limitless/deck/cards",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "variant",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "format",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "lang",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "en",
+            "jp",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt"
+          ]
+        },
+        {
+          "name" => "mode",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "regular",
+            "bling",
+            "cheapest",
+            "chaos"
+          ]
         }
       ],
       "formParams" => [],
@@ -106088,6 +106405,30 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "limitless-online-organizer" => {
+      "id" => "limitless-online-organizer",
+      "method" => "GET",
+      "path" => "/limitless/online/organizer",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "integer",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "limitless-online-pairings" => {
       "id" => "limitless-online-pairings",
       "method" => "GET",
@@ -106111,6 +106452,111 @@ module Crawlora
       "security" => [
         "ApiKeyAuth"
       ]
+    },
+    "limitless-online-schedule" => {
+      "id" => "limitless-online-schedule",
+      "method" => "GET",
+      "path" => "/limitless/online/schedule",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "status",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "upcoming",
+            "ongoing",
+            "completed"
+          ]
+        },
+        {
+          "name" => "game",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "PTCG",
+            "VGC",
+            "OP",
+            "DCG",
+            "FW",
+            "DBS",
+            "BSS",
+            "GUNDAM",
+            "LORCANA",
+            "SWU",
+            "RB",
+            "POCKET",
+            "PGO",
+            "other"
+          ]
+        },
+        {
+          "name" => "format",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "platform",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "PTCGL",
+            "PTCGO",
+            "SIM",
+            "CAM",
+            "SWITCH",
+            "PB",
+            "TTS"
+          ]
+        },
+        {
+          "name" => "type",
+          "in" => "query",
+          "collectionFormat" => "csv",
+          "type" => "array",
+          "enum" => [
+            "online",
+            "irl",
+            "3v3",
+            "featured",
+            "special",
+            "multideck"
+          ]
+        },
+        {
+          "name" => "time",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "per_page",
+          "in" => "query",
+          "type" => "integer",
+          "enum" => [
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
     },
     "limitless-online-standings" => {
       "id" => "limitless-online-standings",
@@ -106545,6 +106991,71 @@ module Crawlora
             "masters",
             "seniors",
             "juniors"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-tournament-cards" => {
+      "id" => "limitless-tournament-cards",
+      "method" => "GET",
+      "path" => "/limitless/tournament/cards",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "division",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "masters",
+            "seniors",
+            "juniors"
+          ]
+        },
+        {
+          "name" => "deck",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "lang",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "en",
+            "jp",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt"
+          ]
+        },
+        {
+          "name" => "mode",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "regular",
+            "bling",
+            "cheapest",
+            "chaos"
           ]
         }
       ],
@@ -183571,8 +184082,25 @@ module Crawlora
         {
           "name" => "destination_id",
           "in" => "query",
-          "type" => "integer",
-          "required" => true
+          "type" => "integer"
+        },
+        {
+          "name" => "city",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "ordering",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "starts",
+            "-starts",
+            "ends",
+            "-ends",
+            "title",
+            "-title"
+          ]
         },
         {
           "name" => "starts",
@@ -183677,6 +184205,11 @@ module Crawlora
           "name" => "limit",
           "in" => "query",
           "type" => "integer"
+        },
+        {
+          "name" => "ends",
+          "in" => "query",
+          "type" => "string"
         }
       ],
       "formParams" => [],
@@ -183709,10 +184242,83 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "spothero-event-details" => {
+      "id" => "spothero-event-details",
+      "method" => "GET",
+      "path" => "/spothero/events/{id}/details",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-facilities-lookup" => {
+      "id" => "spothero-facilities-lookup",
+      "method" => "GET",
+      "path" => "/spothero/facilities/lookup",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "ids",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "page_size",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
     "spothero-facility" => {
       "id" => "spothero-facility",
       "method" => "GET",
       "path" => "/spothero/facilities/{id}",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-facility-details" => {
+      "id" => "spothero-facility-details",
+      "method" => "GET",
+      "path" => "/spothero/facilities/{id}/details",
       "pathParams" => [
         "id"
       ],
@@ -183752,6 +184358,32 @@ module Crawlora
       "security" => [
         "ApiKeyAuth"
       ]
+    },
+    "spothero-facility-reviews" => {
+      "id" => "spothero-facility-reviews",
+      "method" => "GET",
+      "path" => "/spothero/facilities/{id}/reviews",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
     },
     "spothero-facility-transient" => {
       "id" => "spothero-facility-transient",
@@ -183862,6 +184494,83 @@ module Crawlora
           "type" => "string"
         }
       ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-performers" => {
+      "id" => "spothero-performers",
+      "method" => "GET",
+      "path" => "/spothero/performers",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "page_size",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
+    "spothero-performers-search" => {
+      "id" => "spothero-performers-search",
+      "method" => "GET",
+      "path" => "/spothero/performers/search",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "query",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "limit",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-performer" => {
+      "id" => "spothero-performer",
+      "method" => "GET",
+      "path" => "/spothero/performers/{id}",
+      "pathParams" => [
+        "id"
+      ],
+      "queryParams" => [],
       "formParams" => [],
       "bodyParam" => nil,
       "bodyRequired" => false,
@@ -207767,6 +208476,60 @@ module Crawlora
       ],
       "paginatable" => true
     },
+    "webtoon-search-suggest" => {
+      "id" => "webtoon-search-suggest",
+      "method" => "GET",
+      "path" => "/webtoon/search-suggest",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "keyword",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "language",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "en",
+            "zh-hant",
+            "th",
+            "id",
+            "es",
+            "fr",
+            "de"
+          ]
+        },
+        {
+          "name" => "start",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "display",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true,
+      "cursorParams" => [
+        "start"
+      ]
+    },
     "webtoon-series" => {
       "id" => "webtoon-series",
       "method" => "GET",
@@ -207791,6 +208554,15 @@ module Crawlora
           "enum" => [
             "originals",
             "canvas"
+          ]
+        },
+        {
+          "name" => "sort",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "newest",
+            "oldest"
           ]
         }
       ],
@@ -218050,9 +218822,11 @@ module Crawlora
       "store" => "allbirds-store"
     },
     "all_recipes" => {
+      "allrecipes_author" => "allrecipes-author",
       "allrecipes_categories" => "allrecipes-categories",
       "allrecipes_cuisines" => "allrecipes-cuisines",
       "allrecipes_recipe" => "allrecipes-recipe",
+      "allrecipes_reviews" => "allrecipes-reviews",
       "allrecipes_search" => "allrecipes-search",
       "allrecipes_taxonomy" => "allrecipes-taxonomy"
     },
@@ -219316,12 +220090,15 @@ module Crawlora
     "discord" => {
       "app" => "discord-app",
       "app_categories" => "discord-app-categories",
+      "app_collections" => "discord-app-collections",
       "app_rpc" => "discord-app-rpc",
       "app_similar" => "discord-app-similar",
       "apps" => "discord-apps",
       "invite" => "discord-invite",
       "server" => "discord-server",
-      "servers" => "discord-servers"
+      "servers" => "discord-servers",
+      "template" => "discord-template",
+      "widget" => "discord-widget"
     },
     "dollar_tree" => {
       "dollartree_blog_article" => "dollartree-blog-article",
@@ -221109,8 +221886,10 @@ module Crawlora
     },
     "limitless_tcg" => {
       "limitless_card" => "limitless-card",
+      "limitless_card_page" => "limitless-card-page",
       "limitless_cards" => "limitless-cards",
       "limitless_deck" => "limitless-deck",
+      "limitless_deck_cards" => "limitless-deck-cards",
       "limitless_decklist" => "limitless-decklist",
       "limitless_decklists" => "limitless-decklists",
       "limitless_decks" => "limitless-decks",
@@ -221120,7 +221899,9 @@ module Crawlora
       "limitless_onepiece_cards" => "limitless-onepiece-cards",
       "limitless_online_metagame" => "limitless-online-metagame",
       "limitless_online_metagame_filters" => "limitless-online-metagame-filters",
+      "limitless_online_organizer" => "limitless-online-organizer",
       "limitless_online_pairings" => "limitless-online-pairings",
+      "limitless_online_schedule" => "limitless-online-schedule",
       "limitless_online_standings" => "limitless-online-standings",
       "limitless_online_tournament" => "limitless-online-tournament",
       "limitless_online_tournaments" => "limitless-online-tournaments",
@@ -221129,6 +221910,7 @@ module Crawlora
       "limitless_pocket_card" => "limitless-pocket-card",
       "limitless_pocket_cards" => "limitless-pocket-cards",
       "limitless_tournament" => "limitless-tournament",
+      "limitless_tournament_cards" => "limitless-tournament-cards",
       "limitless_tournament_statistics" => "limitless-tournament-statistics",
       "limitless_tournaments" => "limitless-tournaments",
       "limitless_tournaments_japan" => "limitless-tournaments-japan",
@@ -223416,10 +224198,17 @@ module Crawlora
       "spothero_events_nearby" => "spothero-events-nearby",
       "spothero_events_search" => "spothero-events-search",
       "spothero_event" => "spothero-event",
+      "spothero_event_details" => "spothero-event-details",
+      "spothero_facilities_lookup" => "spothero-facilities-lookup",
       "spothero_facility" => "spothero-facility",
+      "spothero_facility_details" => "spothero-facility-details",
       "spothero_facility_monthly" => "spothero-facility-monthly",
+      "spothero_facility_reviews" => "spothero-facility-reviews",
       "spothero_facility_transient" => "spothero-facility-transient",
       "spothero_monthly_search" => "spothero-monthly-search",
+      "spothero_performers" => "spothero-performers",
+      "spothero_performers_search" => "spothero-performers-search",
+      "spothero_performer" => "spothero-performer",
       "spothero_search_params" => "spothero-search-params",
       "spothero_transient_search" => "spothero-transient-search"
     },
@@ -224290,6 +225079,7 @@ module Crawlora
       "originals" => "webtoon-originals",
       "rankings" => "webtoon-rankings",
       "search" => "webtoon-search",
+      "search_suggest" => "webtoon-search-suggest",
       "series" => "webtoon-series"
     },
     "wendys" => {
@@ -224667,7 +225457,7 @@ module Crawlora
     }
   }.freeze
 
-  OPERATION_COUNT = 5572
+  OPERATION_COUNT = 5590
 
   module OperationId
     ABC_NEWS_ABCNEWS_ARTICLE = "abcnews-article"
@@ -224729,9 +225519,11 @@ module Crawlora
     ALI_EXPRESS_ALIEXPRESS_SEARCH_FILTERS = "aliexpress-search-filters"
     ALI_EXPRESS_ALIEXPRESS_SUGGEST = "aliexpress-suggest"
     ALI_EXPRESS_ALIEXPRESS_TRENDING_SEARCHES = "aliexpress-trending-searches"
+    ALL_RECIPES_ALLRECIPES_AUTHOR = "allrecipes-author"
     ALL_RECIPES_ALLRECIPES_CATEGORIES = "allrecipes-categories"
     ALL_RECIPES_ALLRECIPES_CUISINES = "allrecipes-cuisines"
     ALL_RECIPES_ALLRECIPES_RECIPE = "allrecipes-recipe"
+    ALL_RECIPES_ALLRECIPES_REVIEWS = "allrecipes-reviews"
     ALL_RECIPES_ALLRECIPES_SEARCH = "allrecipes-search"
     ALL_RECIPES_ALLRECIPES_TAXONOMY = "allrecipes-taxonomy"
     ALLBIRDS_COLLECTION_PRODUCTS = "allbirds-collection-products"
@@ -225761,12 +226553,15 @@ module Crawlora
     DISCOGS_SEARCH = "discogs-search"
     DISCORD_APP = "discord-app"
     DISCORD_APP_CATEGORIES = "discord-app-categories"
+    DISCORD_APP_COLLECTIONS = "discord-app-collections"
     DISCORD_APP_RPC = "discord-app-rpc"
     DISCORD_APP_SIMILAR = "discord-app-similar"
     DISCORD_APPS = "discord-apps"
     DISCORD_INVITE = "discord-invite"
     DISCORD_SERVER = "discord-server"
     DISCORD_SERVERS = "discord-servers"
+    DISCORD_TEMPLATE = "discord-template"
+    DISCORD_WIDGET = "discord-widget"
     DOLLAR_TREE_DOLLARTREE_BLOG_ARTICLE = "dollartree-blog-article"
     DOLLAR_TREE_DOLLARTREE_CATEGORIES = "dollartree-categories"
     DOLLAR_TREE_DOLLARTREE_KEYWORD_TYPEAHEAD = "dollartree-keyword-typeahead"
@@ -227234,8 +228029,10 @@ module Crawlora
     LICHESS_USERS_STATUS = "lichess-users-status"
     LICHESS_VERSION = "lichess-version"
     LIMITLESS_TCG_LIMITLESS_CARD = "limitless-card"
+    LIMITLESS_TCG_LIMITLESS_CARD_PAGE = "limitless-card-page"
     LIMITLESS_TCG_LIMITLESS_CARDS = "limitless-cards"
     LIMITLESS_TCG_LIMITLESS_DECK = "limitless-deck"
+    LIMITLESS_TCG_LIMITLESS_DECK_CARDS = "limitless-deck-cards"
     LIMITLESS_TCG_LIMITLESS_DECKLIST = "limitless-decklist"
     LIMITLESS_TCG_LIMITLESS_DECKLISTS = "limitless-decklists"
     LIMITLESS_TCG_LIMITLESS_DECKS = "limitless-decks"
@@ -227245,7 +228042,9 @@ module Crawlora
     LIMITLESS_TCG_LIMITLESS_ONEPIECE_CARDS = "limitless-onepiece-cards"
     LIMITLESS_TCG_LIMITLESS_ONLINE_METAGAME = "limitless-online-metagame"
     LIMITLESS_TCG_LIMITLESS_ONLINE_METAGAME_FILTERS = "limitless-online-metagame-filters"
+    LIMITLESS_TCG_LIMITLESS_ONLINE_ORGANIZER = "limitless-online-organizer"
     LIMITLESS_TCG_LIMITLESS_ONLINE_PAIRINGS = "limitless-online-pairings"
+    LIMITLESS_TCG_LIMITLESS_ONLINE_SCHEDULE = "limitless-online-schedule"
     LIMITLESS_TCG_LIMITLESS_ONLINE_STANDINGS = "limitless-online-standings"
     LIMITLESS_TCG_LIMITLESS_ONLINE_TOURNAMENT = "limitless-online-tournament"
     LIMITLESS_TCG_LIMITLESS_ONLINE_TOURNAMENTS = "limitless-online-tournaments"
@@ -227254,6 +228053,7 @@ module Crawlora
     LIMITLESS_TCG_LIMITLESS_POCKET_CARD = "limitless-pocket-card"
     LIMITLESS_TCG_LIMITLESS_POCKET_CARDS = "limitless-pocket-cards"
     LIMITLESS_TCG_LIMITLESS_TOURNAMENT = "limitless-tournament"
+    LIMITLESS_TCG_LIMITLESS_TOURNAMENT_CARDS = "limitless-tournament-cards"
     LIMITLESS_TCG_LIMITLESS_TOURNAMENT_STATISTICS = "limitless-tournament-statistics"
     LIMITLESS_TCG_LIMITLESS_TOURNAMENTS = "limitless-tournaments"
     LIMITLESS_TCG_LIMITLESS_TOURNAMENTS_JAPAN = "limitless-tournaments-japan"
@@ -229200,13 +230000,20 @@ module Crawlora
     SPOT_HERO_SPOTHERO_DESTINATION_RATES = "spothero-destination-rates"
     SPOT_HERO_SPOTHERO_DESTINATIONS = "spothero-destinations"
     SPOT_HERO_SPOTHERO_EVENT = "spothero-event"
+    SPOT_HERO_SPOTHERO_EVENT_DETAILS = "spothero-event-details"
     SPOT_HERO_SPOTHERO_EVENTS = "spothero-events"
     SPOT_HERO_SPOTHERO_EVENTS_NEARBY = "spothero-events-nearby"
     SPOT_HERO_SPOTHERO_EVENTS_SEARCH = "spothero-events-search"
+    SPOT_HERO_SPOTHERO_FACILITIES_LOOKUP = "spothero-facilities-lookup"
     SPOT_HERO_SPOTHERO_FACILITY = "spothero-facility"
+    SPOT_HERO_SPOTHERO_FACILITY_DETAILS = "spothero-facility-details"
     SPOT_HERO_SPOTHERO_FACILITY_MONTHLY = "spothero-facility-monthly"
+    SPOT_HERO_SPOTHERO_FACILITY_REVIEWS = "spothero-facility-reviews"
     SPOT_HERO_SPOTHERO_FACILITY_TRANSIENT = "spothero-facility-transient"
     SPOT_HERO_SPOTHERO_MONTHLY_SEARCH = "spothero-monthly-search"
+    SPOT_HERO_SPOTHERO_PERFORMER = "spothero-performer"
+    SPOT_HERO_SPOTHERO_PERFORMERS = "spothero-performers"
+    SPOT_HERO_SPOTHERO_PERFORMERS_SEARCH = "spothero-performers-search"
     SPOT_HERO_SPOTHERO_SEARCH_PARAMS = "spothero-search-params"
     SPOT_HERO_SPOTHERO_TRANSIENT_SEARCH = "spothero-transient-search"
     SPOTIFY_ALBUM = "spotify-album"
@@ -229942,6 +230749,7 @@ module Crawlora
     WEBTOON_ORIGINALS = "webtoon-originals"
     WEBTOON_RANKINGS = "webtoon-rankings"
     WEBTOON_SEARCH = "webtoon-search"
+    WEBTOON_SEARCH_SUGGEST = "webtoon-search-suggest"
     WEBTOON_SERIES = "webtoon-series"
     WENDYS_CATEGORIES = "wendys-categories"
     WENDYS_DIRECTORY = "wendys-directory"
