@@ -7485,6 +7485,11 @@ module Crawlora
           "type" => "string"
         },
         {
+          "name" => "vercode",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
           "name" => "store",
           "in" => "query",
           "type" => "string"
@@ -7636,6 +7641,16 @@ module Crawlora
           ]
         },
         {
+          "name" => "added_min",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "added_max",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
           "name" => "offset",
           "in" => "query",
           "type" => "integer"
@@ -7691,6 +7706,15 @@ module Crawlora
           ]
         },
         {
+          "name" => "order",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "asc",
+            "desc"
+          ]
+        },
+        {
           "name" => "offset",
           "in" => "query",
           "type" => "integer"
@@ -7738,6 +7762,11 @@ module Crawlora
           "name" => "trusted",
           "in" => "query",
           "type" => "boolean"
+        },
+        {
+          "name" => "store",
+          "in" => "query",
+          "type" => "string"
         },
         {
           "name" => "offset",
@@ -7835,6 +7864,16 @@ module Crawlora
             "asc",
             "desc"
           ]
+        },
+        {
+          "name" => "added_min",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "added_max",
+          "in" => "query",
+          "type" => "string"
         },
         {
           "name" => "offset",
@@ -21475,28 +21514,6 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
-    "chesscom-player-live-games-base-time" => {
-      "id" => "chesscom-player-live-games-base-time",
-      "method" => "GET",
-      "path" => "/chesscom/player/{username}/games/live/{base_time}",
-      "pathParams" => [
-        "username",
-        "base_time"
-      ],
-      "queryParams" => [],
-      "formParams" => [],
-      "bodyParam" => nil,
-      "bodyRequired" => false,
-      "consumes" => [
-        "application/json"
-      ],
-      "produces" => [
-        "application/json"
-      ],
-      "security" => [
-        "ApiKeyAuth"
-      ]
-    },
     "chesscom-player-live-games" => {
       "id" => "chesscom-player-live-games",
       "method" => "GET",
@@ -29505,6 +29522,30 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "craigslist-hubs" => {
+      "id" => "craigslist-hubs",
+      "method" => "GET",
+      "path" => "/craigslist/hubs",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "area",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "craigslist-likely-categories" => {
       "id" => "craigslist-likely-categories",
       "method" => "GET",
@@ -29539,6 +29580,36 @@ module Crawlora
       "id" => "craigslist-locations",
       "method" => "GET",
       "path" => "/craigslist/locations",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "lat",
+          "in" => "query",
+          "type" => "number",
+          "required" => true
+        },
+        {
+          "name" => "lon",
+          "in" => "query",
+          "type" => "number",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-nearby-postal" => {
+      "id" => "craigslist-nearby-postal",
+      "method" => "GET",
+      "path" => "/craigslist/nearby-postal",
       "pathParams" => [],
       "queryParams" => [
         {
@@ -102794,6 +102865,100 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "lichess-broadcast-pgn" => {
+      "id" => "lichess-broadcast-pgn",
+      "method" => "GET",
+      "path" => "/lichess/broadcast/pgn",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "clocks",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "comments",
+          "in" => "query",
+          "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-broadcast-player" => {
+      "id" => "lichess-broadcast-player",
+      "method" => "GET",
+      "path" => "/lichess/broadcast/player",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "playerId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-broadcast-players" => {
+      "id" => "lichess-broadcast-players",
+      "method" => "GET",
+      "path" => "/lichess/broadcast/players",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "lichess-broadcast-round" => {
       "id" => "lichess-broadcast-round",
       "method" => "GET",
@@ -102855,6 +103020,99 @@ module Crawlora
       "security" => [
         "ApiKeyAuth"
       ]
+    },
+    "lichess-broadcast-teams" => {
+      "id" => "lichess-broadcast-teams",
+      "method" => "GET",
+      "path" => "/lichess/broadcast/teams",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-broadcasts" => {
+      "id" => "lichess-broadcasts",
+      "method" => "GET",
+      "path" => "/lichess/broadcasts",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "nb",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "live",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "html",
+          "in" => "query",
+          "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-broadcasts-by-user" => {
+      "id" => "lichess-broadcasts-by-user",
+      "method" => "GET",
+      "path" => "/lichess/broadcasts/by-user",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "username",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
     },
     "lichess-broadcasts-search" => {
       "id" => "lichess-broadcasts-search",
@@ -103039,6 +103297,32 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "lichess-fide-ratings" => {
+      "id" => "lichess-fide-ratings",
+      "method" => "GET",
+      "path" => "/lichess/fide/ratings",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "integer",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "lichess-fide-search" => {
       "id" => "lichess-fide-search",
       "method" => "GET",
@@ -103050,6 +103334,77 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-game" => {
+      "id" => "lichess-game",
+      "method" => "GET",
+      "path" => "/lichess/game",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "moves",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "pgnInJson",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "tags",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "clocks",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "evals",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "accuracy",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "opening",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "division",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "literate",
+          "in" => "query",
+          "type" => "boolean"
         }
       ],
       "formParams" => [],
@@ -103166,6 +103521,62 @@ module Crawlora
           "name" => "topGames",
           "in" => "query",
           "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-player-autocomplete" => {
+      "id" => "lichess-player-autocomplete",
+      "method" => "GET",
+      "path" => "/lichess/player/autocomplete",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "term",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "object",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "names",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "team",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "tour",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "swiss",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "teacher",
+          "in" => "query",
+          "type" => "boolean"
         }
       ],
       "formParams" => [],
@@ -103388,10 +103799,292 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "lichess-streamers" => {
+      "id" => "lichess-streamers",
+      "method" => "GET",
+      "path" => "/lichess/streamers",
+      "pathParams" => [],
+      "queryParams" => [],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-studies" => {
+      "id" => "lichess-studies",
+      "method" => "GET",
+      "path" => "/lichess/studies",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "username",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "topics",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "max",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-study-chapter-pgn" => {
+      "id" => "lichess-study-chapter-pgn",
+      "method" => "GET",
+      "path" => "/lichess/study/chapter/pgn",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "studyId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "chapterId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "clocks",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "comments",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "variations",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "orientation",
+          "in" => "query",
+          "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-study-pgn" => {
+      "id" => "lichess-study-pgn",
+      "method" => "GET",
+      "path" => "/lichess/study/pgn",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "studyId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "clocks",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "comments",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "variations",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "orientation",
+          "in" => "query",
+          "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "lichess-swiss" => {
       "id" => "lichess-swiss",
       "method" => "GET",
       "path" => "/lichess/swiss",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-swiss-games" => {
+      "id" => "lichess-swiss-games",
+      "method" => "GET",
+      "path" => "/lichess/swiss/games",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "player",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "moves",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "pgnInJson",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "tags",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "clocks",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "evals",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "accuracy",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "opening",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "division",
+          "in" => "query",
+          "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-swiss-results" => {
+      "id" => "lichess-swiss-results",
+      "method" => "GET",
+      "path" => "/lichess/swiss/results",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "nb",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-swiss-trf" => {
+      "id" => "lichess-swiss-trf",
+      "method" => "GET",
+      "path" => "/lichess/swiss/trf",
       "pathParams" => [],
       "queryParams" => [
         {
@@ -103446,6 +104139,83 @@ module Crawlora
             "auxiliary",
             "always"
           ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-team" => {
+      "id" => "lichess-team",
+      "method" => "GET",
+      "path" => "/lichess/team",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "teamId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-team-arena" => {
+      "id" => "lichess-team-arena",
+      "method" => "GET",
+      "path" => "/lichess/team/arena",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "teamId",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "max",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "status",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "created",
+            "started",
+            "finished"
+          ]
+        },
+        {
+          "name" => "createdBy",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "name",
+          "in" => "query",
+          "type" => "string"
         }
       ],
       "formParams" => [],
@@ -103602,6 +104372,78 @@ module Crawlora
       ],
       "paginatable" => true
     },
+    "lichess-tournament-games" => {
+      "id" => "lichess-tournament-games",
+      "method" => "GET",
+      "path" => "/lichess/tournament/games",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "player",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "moves",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "pgnInJson",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "tags",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "clocks",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "evals",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "accuracy",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "opening",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "division",
+          "in" => "query",
+          "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "lichess-tournament-results" => {
       "id" => "lichess-tournament-results",
       "method" => "GET",
@@ -103623,6 +104465,32 @@ module Crawlora
           "name" => "sheet",
           "in" => "query",
           "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-tournament-teams" => {
+      "id" => "lichess-tournament-teams",
+      "method" => "GET",
+      "path" => "/lichess/tournament/teams",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "id",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
         }
       ],
       "formParams" => [],
@@ -103676,6 +104544,80 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "lichess-tv-games" => {
+      "id" => "lichess-tv-games",
+      "method" => "GET",
+      "path" => "/lichess/tv/games",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "channel",
+          "in" => "query",
+          "type" => "string",
+          "required" => true,
+          "enum" => [
+            "best",
+            "bot",
+            "blitz",
+            "racingKings",
+            "ultraBullet",
+            "bullet",
+            "classical",
+            "threeCheck",
+            "antichess",
+            "computer",
+            "horde",
+            "rapid",
+            "atomic",
+            "crazyhouse",
+            "chess960",
+            "kingOfTheHill"
+          ]
+        },
+        {
+          "name" => "nb",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "moves",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "pgnInJson",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "tags",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "clocks",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "opening",
+          "in" => "query",
+          "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
     "lichess-user" => {
       "id" => "lichess-user",
       "method" => "GET",
@@ -103702,6 +104644,258 @@ module Crawlora
           "name" => "rank",
           "in" => "query",
           "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-user-activity" => {
+      "id" => "lichess-user-activity",
+      "method" => "GET",
+      "path" => "/lichess/user/activity",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "username",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-user-current-game" => {
+      "id" => "lichess-user-current-game",
+      "method" => "GET",
+      "path" => "/lichess/user/current-game",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "username",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "moves",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "pgnInJson",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "tags",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "clocks",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "evals",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "accuracy",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "opening",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "division",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "literate",
+          "in" => "query",
+          "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-user-games" => {
+      "id" => "lichess-user-games",
+      "method" => "GET",
+      "path" => "/lichess/user/games",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "username",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "max",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "since",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "until",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "vs",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
+          "name" => "rated",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "perfType",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "ultraBullet",
+            "bullet",
+            "blitz",
+            "rapid",
+            "classical",
+            "correspondence",
+            "chess960",
+            "crazyhouse",
+            "antichess",
+            "atomic",
+            "horde",
+            "kingOfTheHill",
+            "racingKings",
+            "threeCheck"
+          ]
+        },
+        {
+          "name" => "color",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name" => "analysed",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "moves",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "pgnInJson",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "tags",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "clocks",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "evals",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "accuracy",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "opening",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "division",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "ongoing",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "finished",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "literate",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "lastFen",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "sort",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "dateAsc",
+            "dateDesc"
+          ]
         }
       ],
       "formParams" => [],
@@ -103776,6 +104970,124 @@ module Crawlora
           "in" => "query",
           "type" => "string",
           "required" => true
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-user-tournaments-created" => {
+      "id" => "lichess-user-tournaments-created",
+      "method" => "GET",
+      "path" => "/lichess/user/tournaments/created",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "username",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "nb",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "status",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "created",
+            "started",
+            "finished"
+          ]
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-user-tournaments-played" => {
+      "id" => "lichess-user-tournaments-played",
+      "method" => "GET",
+      "path" => "/lichess/user/tournaments/played",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "username",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "nb",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "performance",
+          "in" => "query",
+          "type" => "boolean"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ]
+    },
+    "lichess-users-status" => {
+      "id" => "lichess-users-status",
+      "method" => "GET",
+      "path" => "/lichess/users/status",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "ids",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "withSignal",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "withGameIds",
+          "in" => "query",
+          "type" => "boolean"
+        },
+        {
+          "name" => "withGameMetas",
+          "in" => "query",
+          "type" => "boolean"
         }
       ],
       "formParams" => [],
@@ -125122,6 +126434,11 @@ module Crawlora
       "pathParams" => [],
       "queryParams" => [
         {
+          "name" => "query",
+          "in" => "query",
+          "type" => "string"
+        },
+        {
           "name" => "name",
           "in" => "query",
           "type" => "string"
@@ -125479,6 +126796,66 @@ module Crawlora
       "security" => [
         "ApiKeyAuth"
       ]
+    },
+    "mtggoldfish-search" => {
+      "id" => "mtggoldfish-search",
+      "method" => "GET",
+      "path" => "/mtggoldfish/search",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "query",
+          "in" => "query",
+          "type" => "string",
+          "required" => true
+        },
+        {
+          "name" => "mode",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "cards",
+            "printings",
+            "decks",
+            "tournaments"
+          ]
+        },
+        {
+          "name" => "sort_by",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "name",
+            "set",
+            "rarity"
+          ]
+        },
+        {
+          "name" => "sort_direction",
+          "in" => "query",
+          "type" => "string",
+          "enum" => [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
     },
     "mtggoldfish-set" => {
       "id" => "mtggoldfish-set",
@@ -131658,7 +133035,22 @@ module Crawlora
           "type" => "string",
           "enum" => [
             "en_US",
-            "ja_JP"
+            "zh_TW",
+            "ja_JP",
+            "ko_KR",
+            "es_ES",
+            "th_TH",
+            "id_ID",
+            "pt_PT",
+            "zh_CN",
+            "it_IT",
+            "de_DE",
+            "fr_FR",
+            "tr_TR",
+            "ms_MY",
+            "ar_AE",
+            "vi_VN",
+            "hi_IN"
           ]
         }
       ],
@@ -131703,7 +133095,22 @@ module Crawlora
           "type" => "string",
           "enum" => [
             "en_US",
-            "ja_JP"
+            "zh_TW",
+            "ja_JP",
+            "ko_KR",
+            "es_ES",
+            "th_TH",
+            "id_ID",
+            "pt_PT",
+            "zh_CN",
+            "it_IT",
+            "de_DE",
+            "fr_FR",
+            "tr_TR",
+            "ms_MY",
+            "ar_AE",
+            "vi_VN",
+            "hi_IN"
           ]
         }
       ],
@@ -171022,7 +172429,8 @@ module Crawlora
           "type" => "string",
           "enum" => [
             "sneakers",
-            "streetwear"
+            "streetwear",
+            "trading-cards"
           ]
         },
         {
@@ -199506,6 +200914,65 @@ module Crawlora
         "ApiKeyAuth"
       ]
     },
+    "ufc-athletes" => {
+      "id" => "ufc-athletes",
+      "method" => "GET",
+      "path" => "/ufc/athletes",
+      "pathParams" => [],
+      "queryParams" => [
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        },
+        {
+          "name" => "search",
+          "in" => "query",
+          "type" => "string"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
+    "ufc-athlete" => {
+      "id" => "ufc-athlete",
+      "method" => "GET",
+      "path" => "/ufc/athletes/{slug}",
+      "pathParams" => [
+        "slug"
+      ],
+      "queryParams" => [
+        {
+          "name" => "page",
+          "in" => "query",
+          "type" => "integer"
+        }
+      ],
+      "formParams" => [],
+      "bodyParam" => nil,
+      "bodyRequired" => false,
+      "consumes" => [
+        "application/json"
+      ],
+      "produces" => [
+        "application/json"
+      ],
+      "security" => [
+        "ApiKeyAuth"
+      ],
+      "paginatable" => true
+    },
     "ufc-events" => {
       "id" => "ufc-events",
       "method" => "GET",
@@ -215710,7 +217177,6 @@ module Crawlora
       "chesscom_player_game_month" => "chesscom-player-game-month",
       "chesscom_player_game_month_pgn" => "chesscom-player-game-month-pgn",
       "chesscom_player_game_archives" => "chesscom-player-game-archives",
-      "chesscom_player_live_games_base_time" => "chesscom-player-live-games-base-time",
       "chesscom_player_live_games" => "chesscom-player-live-games",
       "chesscom_player_games_to_move" => "chesscom-player-games-to-move",
       "chesscom_player_is_online" => "chesscom-player-is-online",
@@ -215952,8 +217418,10 @@ module Crawlora
       "categories" => "craigslist-categories",
       "category_counts" => "craigslist-category-counts",
       "category_filters" => "craigslist-category-filters",
+      "hubs" => "craigslist-hubs",
       "likely_categories" => "craigslist-likely-categories",
       "locations" => "craigslist-locations",
+      "nearby_postal" => "craigslist-nearby-postal",
       "new_postings" => "craigslist-new-postings",
       "new_postings_index" => "craigslist-new-postings-index",
       "posting" => "craigslist-posting",
@@ -218102,18 +219570,27 @@ module Crawlora
     },
     "lichess" => {
       "broadcast" => "lichess-broadcast",
+      "broadcast_pgn" => "lichess-broadcast-pgn",
+      "broadcast_player" => "lichess-broadcast-player",
+      "broadcast_players" => "lichess-broadcast-players",
       "broadcast_round" => "lichess-broadcast-round",
       "broadcast_round_pgn" => "lichess-broadcast-round-pgn",
+      "broadcast_teams" => "lichess-broadcast-teams",
+      "broadcasts" => "lichess-broadcasts",
+      "broadcasts_by_user" => "lichess-broadcasts-by-user",
       "broadcasts_search" => "lichess-broadcasts-search",
       "broadcasts_top" => "lichess-broadcasts-top",
       "cloud_eval" => "lichess-cloud-eval",
       "crosstable" => "lichess-crosstable",
       "enums" => "lichess-enums",
       "fide_player" => "lichess-fide-player",
+      "fide_ratings" => "lichess-fide-ratings",
       "fide_search" => "lichess-fide-search",
+      "game" => "lichess-game",
       "leaderboard" => "lichess-leaderboard",
       "leaderboards" => "lichess-leaderboards",
       "opening_masters" => "lichess-opening-masters",
+      "player_autocomplete" => "lichess-player-autocomplete",
       "puzzle" => "lichess-puzzle",
       "puzzle_batch" => "lichess-puzzle-batch",
       "puzzle_daily" => "lichess-puzzle-daily",
@@ -218121,18 +219598,36 @@ module Crawlora
       "puzzle_next" => "lichess-puzzle-next",
       "puzzle_themes" => "lichess-puzzle-themes",
       "simuls" => "lichess-simuls",
+      "streamers" => "lichess-streamers",
+      "studies" => "lichess-studies",
+      "study_chapter_pgn" => "lichess-study-chapter-pgn",
+      "study_pgn" => "lichess-study-pgn",
       "swiss" => "lichess-swiss",
+      "swiss_games" => "lichess-swiss-games",
+      "swiss_results" => "lichess-swiss-results",
+      "swiss_trf" => "lichess-swiss-trf",
       "tablebase" => "lichess-tablebase",
+      "team" => "lichess-team",
+      "team_arena" => "lichess-team-arena",
       "team_swiss" => "lichess-team-swiss",
       "teams" => "lichess-teams",
       "teams_search" => "lichess-teams-search",
       "tournament" => "lichess-tournament",
+      "tournament_games" => "lichess-tournament-games",
       "tournament_results" => "lichess-tournament-results",
+      "tournament_teams" => "lichess-tournament-teams",
       "tournaments" => "lichess-tournaments",
       "tv_channels" => "lichess-tv-channels",
+      "tv_games" => "lichess-tv-games",
       "user" => "lichess-user",
+      "user_activity" => "lichess-user-activity",
+      "user_current_game" => "lichess-user-current-game",
+      "user_games" => "lichess-user-games",
       "user_perf" => "lichess-user-perf",
       "user_rating_history" => "lichess-user-rating-history",
+      "user_tournaments_created" => "lichess-user-tournaments-created",
+      "user_tournaments_played" => "lichess-user-tournaments-played",
+      "users_status" => "lichess-users-status",
       "version" => "lichess-version"
     },
     "limitless_tcg" => {
@@ -218608,6 +220103,7 @@ module Crawlora
       "price_history" => "mtggoldfish-price-history",
       "price_index" => "mtggoldfish-price-index",
       "price_list" => "mtggoldfish-price-list",
+      "search" => "mtggoldfish-search",
       "set" => "mtggoldfish-set",
       "sets" => "mtggoldfish-sets",
       "staples" => "mtggoldfish-staples",
@@ -221082,6 +222578,8 @@ module Crawlora
       "ubereats_store_reviews" => "ubereats-store-reviews"
     },
     "ufc" => {
+      "athletes" => "ufc-athletes",
+      "athlete" => "ufc-athlete",
       "events" => "ufc-events",
       "event" => "ufc-event",
       "fight" => "ufc-fight",
@@ -221672,7 +223170,7 @@ module Crawlora
     }
   }.freeze
 
-  OPERATION_COUNT = 5517
+  OPERATION_COUNT = 5548
 
   module OperationId
     ABC_NEWS_ABCNEWS_ARTICLE = "abcnews-article"
@@ -222220,7 +223718,6 @@ module Crawlora
     CHESS_COM_CHESSCOM_PLAYER_GAMES_TO_MOVE = "chesscom-player-games-to-move"
     CHESS_COM_CHESSCOM_PLAYER_IS_ONLINE = "chesscom-player-is-online"
     CHESS_COM_CHESSCOM_PLAYER_LIVE_GAMES = "chesscom-player-live-games"
-    CHESS_COM_CHESSCOM_PLAYER_LIVE_GAMES_BASE_TIME = "chesscom-player-live-games-base-time"
     CHESS_COM_CHESSCOM_PLAYER_MATCHES = "chesscom-player-matches"
     CHESS_COM_CHESSCOM_PLAYER_STATS = "chesscom-player-stats"
     CHESS_COM_CHESSCOM_PLAYER_TOURNAMENTS = "chesscom-player-tournaments"
@@ -222407,8 +223904,10 @@ module Crawlora
     CRAIGSLIST_CATEGORIES = "craigslist-categories"
     CRAIGSLIST_CATEGORY_COUNTS = "craigslist-category-counts"
     CRAIGSLIST_CATEGORY_FILTERS = "craigslist-category-filters"
+    CRAIGSLIST_HUBS = "craigslist-hubs"
     CRAIGSLIST_LIKELY_CATEGORIES = "craigslist-likely-categories"
     CRAIGSLIST_LOCATIONS = "craigslist-locations"
+    CRAIGSLIST_NEARBY_POSTAL = "craigslist-nearby-postal"
     CRAIGSLIST_NEW_POSTINGS = "craigslist-new-postings"
     CRAIGSLIST_NEW_POSTINGS_INDEX = "craigslist-new-postings-index"
     CRAIGSLIST_POSTING = "craigslist-posting"
@@ -224174,18 +225673,27 @@ module Crawlora
     LEVELS_FYI_LEVELSFYI_SITEMAP = "levelsfyi-sitemap"
     LEVELS_FYI_LEVELSFYI_TOP_COMPANIES = "levelsfyi-top-companies"
     LICHESS_BROADCAST = "lichess-broadcast"
+    LICHESS_BROADCAST_PGN = "lichess-broadcast-pgn"
+    LICHESS_BROADCAST_PLAYER = "lichess-broadcast-player"
+    LICHESS_BROADCAST_PLAYERS = "lichess-broadcast-players"
     LICHESS_BROADCAST_ROUND = "lichess-broadcast-round"
     LICHESS_BROADCAST_ROUND_PGN = "lichess-broadcast-round-pgn"
+    LICHESS_BROADCAST_TEAMS = "lichess-broadcast-teams"
+    LICHESS_BROADCASTS = "lichess-broadcasts"
+    LICHESS_BROADCASTS_BY_USER = "lichess-broadcasts-by-user"
     LICHESS_BROADCASTS_SEARCH = "lichess-broadcasts-search"
     LICHESS_BROADCASTS_TOP = "lichess-broadcasts-top"
     LICHESS_CLOUD_EVAL = "lichess-cloud-eval"
     LICHESS_CROSSTABLE = "lichess-crosstable"
     LICHESS_ENUMS = "lichess-enums"
     LICHESS_FIDE_PLAYER = "lichess-fide-player"
+    LICHESS_FIDE_RATINGS = "lichess-fide-ratings"
     LICHESS_FIDE_SEARCH = "lichess-fide-search"
+    LICHESS_GAME = "lichess-game"
     LICHESS_LEADERBOARD = "lichess-leaderboard"
     LICHESS_LEADERBOARDS = "lichess-leaderboards"
     LICHESS_OPENING_MASTERS = "lichess-opening-masters"
+    LICHESS_PLAYER_AUTOCOMPLETE = "lichess-player-autocomplete"
     LICHESS_PUZZLE = "lichess-puzzle"
     LICHESS_PUZZLE_BATCH = "lichess-puzzle-batch"
     LICHESS_PUZZLE_DAILY = "lichess-puzzle-daily"
@@ -224193,18 +225701,36 @@ module Crawlora
     LICHESS_PUZZLE_NEXT = "lichess-puzzle-next"
     LICHESS_PUZZLE_THEMES = "lichess-puzzle-themes"
     LICHESS_SIMULS = "lichess-simuls"
+    LICHESS_STREAMERS = "lichess-streamers"
+    LICHESS_STUDIES = "lichess-studies"
+    LICHESS_STUDY_CHAPTER_PGN = "lichess-study-chapter-pgn"
+    LICHESS_STUDY_PGN = "lichess-study-pgn"
     LICHESS_SWISS = "lichess-swiss"
+    LICHESS_SWISS_GAMES = "lichess-swiss-games"
+    LICHESS_SWISS_RESULTS = "lichess-swiss-results"
+    LICHESS_SWISS_TRF = "lichess-swiss-trf"
     LICHESS_TABLEBASE = "lichess-tablebase"
+    LICHESS_TEAM = "lichess-team"
+    LICHESS_TEAM_ARENA = "lichess-team-arena"
     LICHESS_TEAM_SWISS = "lichess-team-swiss"
     LICHESS_TEAMS = "lichess-teams"
     LICHESS_TEAMS_SEARCH = "lichess-teams-search"
     LICHESS_TOURNAMENT = "lichess-tournament"
+    LICHESS_TOURNAMENT_GAMES = "lichess-tournament-games"
     LICHESS_TOURNAMENT_RESULTS = "lichess-tournament-results"
+    LICHESS_TOURNAMENT_TEAMS = "lichess-tournament-teams"
     LICHESS_TOURNAMENTS = "lichess-tournaments"
     LICHESS_TV_CHANNELS = "lichess-tv-channels"
+    LICHESS_TV_GAMES = "lichess-tv-games"
     LICHESS_USER = "lichess-user"
+    LICHESS_USER_ACTIVITY = "lichess-user-activity"
+    LICHESS_USER_CURRENT_GAME = "lichess-user-current-game"
+    LICHESS_USER_GAMES = "lichess-user-games"
     LICHESS_USER_PERF = "lichess-user-perf"
     LICHESS_USER_RATING_HISTORY = "lichess-user-rating-history"
+    LICHESS_USER_TOURNAMENTS_CREATED = "lichess-user-tournaments-created"
+    LICHESS_USER_TOURNAMENTS_PLAYED = "lichess-user-tournaments-played"
+    LICHESS_USERS_STATUS = "lichess-users-status"
     LICHESS_VERSION = "lichess-version"
     LIMITLESS_TCG_LIMITLESS_CARD = "limitless-card"
     LIMITLESS_TCG_LIMITLESS_CARDS = "limitless-cards"
@@ -224609,6 +226135,7 @@ module Crawlora
     MTGGOLDFISH_PRICE_HISTORY = "mtggoldfish-price-history"
     MTGGOLDFISH_PRICE_INDEX = "mtggoldfish-price-index"
     MTGGOLDFISH_PRICE_LIST = "mtggoldfish-price-list"
+    MTGGOLDFISH_SEARCH = "mtggoldfish-search"
     MTGGOLDFISH_SET = "mtggoldfish-set"
     MTGGOLDFISH_SETS = "mtggoldfish-sets"
     MTGGOLDFISH_STAPLES = "mtggoldfish-staples"
@@ -226728,6 +228255,8 @@ module Crawlora
     UBER_EATS_UBEREATS_STORE = "ubereats-store"
     UBER_EATS_UBEREATS_STORE_MENU = "ubereats-store-menu"
     UBER_EATS_UBEREATS_STORE_REVIEWS = "ubereats-store-reviews"
+    UFC_ATHLETE = "ufc-athlete"
+    UFC_ATHLETES = "ufc-athletes"
     UFC_EVENT = "ufc-event"
     UFC_EVENTS = "ufc-events"
     UFC_FIGHT = "ufc-fight"
