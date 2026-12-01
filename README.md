@@ -9,6 +9,8 @@ plus retries, pagination, middleware hooks, and client-side rate limiting.
 - **Ruby:** 3.0+
 - Operation reference: [`docs/operations.md`](docs/operations.md) · recipes: [`docs/recipes.md`](docs/recipes.md)
 
+[Try in Playground](https://crawlora.net/playground/bing-search?utm_source=rubygems&utm_medium=referral&utm_campaign=crawlora-ruby-sdk&utm_content=playground) · [Sign up](https://crawlora.net/signup?utm_source=rubygems&utm_medium=referral&utm_campaign=crawlora-ruby-sdk&utm_content=signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=rubygems&utm_medium=referral&utm_campaign=crawlora-ruby-sdk&utm_content=api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=rubygems&utm_medium=referral&utm_campaign=crawlora-ruby-sdk&utm_content=pricing)
+
 ## Install
 Published on [RubyGems](https://rubygems.org/gems/crawlora). Install the stable release:
 
